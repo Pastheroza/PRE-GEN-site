@@ -1,0 +1,11 @@
+/* /quiz: one question per screen. Reuses the .tg-* flow from styles.css; only the bar, the question and the meter are new. */
+.qz { max-width: 720px; }
+.qz-q { max-width: 18em; margin: 0 0 24px; font: 400 clamp(28px, 4.4vw, 44px)/1.1 var(--serif); letter-spacing: -0.01em; }
+.qz-q:focus { outline: none; }
+.qz-bar { height: 4px; margin: 0 0 28px; background: var(--soft); }
+.qz-bar span { display: block; height: 100%; background: var(--blue); }
+.qz-meter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-width: 360px; margin: 0 0 20px; }
+.qz-meter span { height: 14px; background: var(--soft); }
+.qz-meter span.on { background: var(--blue); }
+.qz h3 { margin: 32px 0 8px; font-size: 21px; }
+@media (prefers-reduced-motion: no-preference) { .qz-bar span { transition: width .25s ease; } }
