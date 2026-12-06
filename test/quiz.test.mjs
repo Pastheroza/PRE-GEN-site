@@ -22,6 +22,10 @@ test("nothing leaves the page and nothing is stored", () => {
   assert.doesNotMatch(html, /<script(?![^>]*(\bsrc=|ld\+json))[^>]*>|\son[a-z]+=|<img[^>]*src="https?:/);   // CSP: no inline script, no third party
 });
 
+test("no style attribute is written (CSP style-src 'self')", () => {
+  assert.doesNotMatch(js, /style:\s*["'`]|setAttribute\(\s*["']style|\.cssText/);
+});
+
 test("the doors out carry no answers", () => {
   const links = [...js.matchAll(/const (REGISTER|OTHERS) = "([^"]+)"/g)].map((m) => m[2]);
   assert.deepEqual(links, ["https://www.prampta.com/start?path=tog&src=quiz", "/tog/create"]);

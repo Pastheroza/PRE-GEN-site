@@ -74,7 +74,7 @@ function start(stage) {
     next.addEventListener("click", () => { if (pick !== undefined && pick !== null) onNext(pick); });
     sync();
     const bar = el("div", { class: "qz-bar", role: "progressbar", "aria-valuemin": "1", "aria-valuemax": String(total), "aria-valuenow": String(step), "aria-label": "Progress" },
-      el("span", { style: "" }));
+      el("span"));   // width set below through the CSSOM: style-src 'self' blocks a style attribute
     bar.firstChild.style.width = `${(step / total) * 100}%`;
     stage.replaceChildren(el("p", { class: "label" }, `Question ${step} of ${total}`), bar, title, list, actions);
     title.focus({ preventScroll: true });
