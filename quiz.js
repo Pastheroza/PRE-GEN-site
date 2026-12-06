@@ -1,7 +1,7 @@
 // /quiz: four questions, one level, one door to registration. Everything stays in this page: no storage, no network
 // call, no cookie, no counter (legal.html: "no accounts, analytics, tracking or advertising ... stores nothing in your
 // browser"; test/quiz.test.mjs checks it). The answers are held in a variable until the page is closed.
-const REGISTER = "https://www.prampta.com/start?path=tog";   // nothing from the quiz goes into the address
+const REGISTER = "https://www.prampta.com/start?path=tog&src=quiz";   // a fixed label so prampta.com can count signups; none of the answers go into the address
 const OTHERS = "/tog/create";                                // the signed list of registries
 
 const WHO = { title: "Who is this about?", choices: [["Me, a person", "person"], ["My company or brand", "company"]] };

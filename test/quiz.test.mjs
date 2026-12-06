@@ -24,7 +24,7 @@ test("nothing leaves the page and nothing is stored", () => {
 
 test("the doors out carry no answers", () => {
   const links = [...js.matchAll(/const (REGISTER|OTHERS) = "([^"]+)"/g)].map((m) => m[2]);
-  assert.deepEqual(links, ["https://www.prampta.com/start?path=tog", "/tog/create"]);
+  assert.deepEqual(links, ["https://www.prampta.com/start?path=tog&src=quiz", "/tog/create"]);
   assert.doesNotMatch(js, /href[^;]*(kind|picks|lv|name)\b.*\+|\?[a-z]+=\$\{/);
 });
 
