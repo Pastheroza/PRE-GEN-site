@@ -32,6 +32,12 @@ test("nothing leaves the page and nothing is stored", () => {
   assert.doesNotMatch(html, /<script(?![^>]*(\bsrc=|ld\+json))[^>]*>|\son[a-z]+=|<img[^>]*src="https?:/);   // CSP: no inline script, no third party
 });
 
+test("the link to prampta.com adds only a fixed tile label, and a child's adds none", () => {
+  const tiles = Object.fromEntries(CATS.map((c) => [c.id, c.tile]));
+  assert.deepEqual(tiles, { face: "me", child: undefined, brand: "company", character: "work", work: "work", product: "product", ai: "product", team: "company", provider: undefined });
+  assert.match(js, /`\$\{REGISTER\}&for=\$\{cat\.tile\}`/);
+});
+
 test("no style attribute is written (CSP style-src 'self')", () => {
   assert.doesNotMatch(js, /style:\s*["'`]|setAttribute\(\s*["']style|\.cssText/);
 });

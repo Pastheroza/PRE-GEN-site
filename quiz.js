@@ -5,38 +5,40 @@ const REGISTER = "https://www.prampta.com/start?path=tog&src=quiz";   // a fixed
 const OTHERS = "/tog/create";                                // the signed list of registries
 const ORGS = "/organizations";
 const CONNECT = "/connect";
+// The tile prampta.com highlights on its first question: a fixed label for the kind chosen, never the level, the reach or anything scored.
+// A child's choice carries none: it stays on this page.
 
 // Only what a ToG can state today. `the` fills the result sentences; `pick` repeats the label of the tile on prampta.com/start.
 export const CATS = [
-  { id: "face", pick: "My face and voice", reach: "people", the: "your face and voice", copy: "Have you seen or heard a fake of you made with AI, such as a deepfake or a cloned voice?",
+  { id: "face", tile: "me", pick: "My face and voice", reach: "people", the: "your face and voice", copy: "Have you seen or heard a fake of you made with AI, such as a deepfake or a cloned voice?",
     out: "How much of your face and voice is online?",
     does: "A ToG records your answer, no or on your terms, in a registry. AI services that follow PRE-GEN ask the registry before they generate you, and get a signed answer. Registering is free.",
-    next: "On the next screen, choose \u201cMyself\u201d." },
+    next: "" },
   { id: "child", pick: "My child\u2019s face and voice", reach: "people", the: "your child\u2019s face and voice", copy: "Have you seen or heard a fake of your child made with AI, such as a deepfake or a cloned voice?",
     out: "How much of your child\u2019s face and voice is online?",
     does: "A parent or legal guardian makes the statement for a child, and it can only be No. AI services that follow PRE-GEN ask the registry before they generate the child, and get a signed answer. Registering is free.",
-    next: "On the next screen, a child\u2019s statement is made by a parent or legal guardian." },
-  { id: "brand", pick: "My company or brand: name, logo", reach: "fans", the: "your brand", copy: "Have you seen AI copies of your brand or products?",
+    next: "A child\u2019s statement is made by a parent or legal guardian." },
+  { id: "brand", tile: "company", pick: "My company or brand: name, logo", reach: "fans", the: "your brand", copy: "Have you seen AI copies of your brand or products?",
     out: "How much of your brand is already public?",
     does: "A ToG is your company\u2019s public, signed statement about its name, logo and products. You prove it with a file on your website, and AI services that follow PRE-GEN can read it. Registering is free.",
-    next: "On the next screen, choose \u201cMy company or brand\u201d." },
-  { id: "character", pick: "A character or mascot: drawn, written or AI-made", reach: "fans", the: "your character", copy: "Have you seen AI copies of your character?",
+    next: "" },
+  { id: "character", tile: "work", pick: "A character or mascot: drawn, written or AI-made", reach: "fans", the: "your character", copy: "Have you seen AI copies of your character?",
     out: "How much of your character is already public?",
     does: "A ToG is a public, signed statement about the character. AI services that follow PRE-GEN can read it before they generate it. Registering is free.",
-    next: "On the next screen, choose \u201cA creative work\u201d, or \u201cMy company or brand\u201d if a company owns it." },
-  { id: "work", pick: "A creative work: pictures, songs, films, designs", reach: "buyers", the: "your work", copy: "Have you seen AI copies of your work?",
+    next: "Pick \u201cMy company or brand\u201d on the next screen instead if a company owns it." },
+  { id: "work", tile: "work", pick: "A creative work: pictures, songs, films, designs", reach: "buyers", the: "your work", copy: "Have you seen AI copies of your work?",
     out: "How much of your work is already published?",
     does: "A ToG is a public, signed statement about a work, one statement for each work. AI services that follow PRE-GEN can read it before they generate it. Registering is free.",
-    next: "On the next screen, choose \u201cA creative work\u201d." },
-  { id: "product", pick: "A product, invention or 3D design: a device, a game, a model", reach: "buyers", the: "your product", copy: "Have you seen AI pictures or models copying your product?",
+    next: "" },
+  { id: "product", tile: "product", pick: "A product, invention or 3D design: a device, a game, a model", reach: "buyers", the: "your product", copy: "Have you seen AI pictures or models copying your product?",
     out: "How much of your product has been shown in public?",
     does: "A ToG is a public, signed statement about a product, its name and its look. AI services that follow PRE-GEN can read it before they make pictures, video or 3D of it. Registering is free.",
-    next: "On the next screen, choose \u201cA product or a game\u201d." },
-  { id: "ai", pick: "My AI product or app: its name, look and what it outputs", reach: "buyers", the: "your AI product", copy: "Have you seen AI copies of your product, such as look-alike apps or clones of its output?",
+    next: "" },
+  { id: "ai", tile: "product", pick: "My AI product or app: its name, look and what it outputs", reach: "buyers", the: "your AI product", copy: "Have you seen AI copies of your product, such as look-alike apps or clones of its output?",
     out: "How much of your AI product is already public?",
     does: "A ToG is a public, signed statement about your product, its name and its look. AI services that follow PRE-GEN can read it before they make pictures, video or 3D of it. Registering is free.",
-    next: "On the next screen, choose \u201cA product or a game\u201d." },
-  { id: "team", pick: "A team, band, agency or its roster", reach: "fans", the: "your team", copy: "Have you seen AI fakes of your people?",
+    next: "" },
+  { id: "team", tile: "company", pick: "A team, band, agency or its roster", reach: "fans", the: "your team", copy: "Have you seen AI fakes of your people?",
     out: "How much of your people\u2019s faces and voices is online?",
     does: "Each person\u2019s answer stays theirs. The organization can prepare a No or terms for them, with their consent. Registering is free.",
     next: "", primary: ["See how it works for organizations", ORGS] },
@@ -128,10 +130,11 @@ function start(stage) {
   }
   function result() {
     document.onkeydown = null;
-    const [primaryLabel, primaryHref] = cat.primary || ["Get your ToG, free", REGISTER];
+    const register = cat.tile ? `${REGISTER}&for=${cat.tile}` : REGISTER;
+    const [primaryLabel, primaryHref] = cat.primary || ["Get your ToG, free", register];
     const doors = el("div", { class: "tg-actions" }, el("a", { class: "btn primary", href: primaryHref }, primaryLabel));
     if (cat.ask) doors.append(el("a", { class: "btn", href: OTHERS }, "See the registries"));
-    else { if (cat.primary) doors.append(el("a", { class: "btn", href: REGISTER }, "Get your ToG, free")); doors.append(el("a", { class: "btn", href: OTHERS }, "Choose another registry")); }
+    else { if (cat.primary) doors.append(el("a", { class: "btn", href: register }, "Get your ToG, free")); doors.append(el("a", { class: "btn", href: OTHERS }, "Choose another registry")); }
     const fine = el("p", { class: "meta tg-fine" }, "Your answers stayed on this page. Nothing was sent or saved.");
     let head = [];
     if (!cat.ask) {
