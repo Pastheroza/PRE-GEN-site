@@ -102,9 +102,9 @@ export function history(cat, points) {
 export function steps(cat, points) {
   const open = parts(cat, points)[0].level > 0;
   if (cat.id === "team") return ["Agree a team code word for money requests.", "Confirm any request for money by calling back on a number you already know."];
-  if (cat.id === "face") return ["Agree a family code word for urgent calls. The FBI advises it.",
+  if (cat.id === "face") return ["Agree a family code word for urgent calls. The FBI advised this in a 2024 warning.",
     ...(open ? ["Make your profiles private where you can, and post less of your voice."] : [])];
-  if (cat.id === "child") return ["Agree a family code word for urgent calls. The FBI advises it.",
+  if (cat.id === "child") return ["Agree a family code word for urgent calls. The FBI advised this in a 2024 warning.",
     ...(open ? ["Make their accounts private where you can, and post less of their voice."] : [])];
   return ["Keep your dated originals. They help show what you made, and when.",
     ...(points[1] === 2 ? ["Post smaller previews instead of full-quality files."] : [])];
