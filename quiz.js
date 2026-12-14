@@ -137,6 +137,7 @@ function el(tag, props = {}, ...kids) {
 function start(stage) {
   let cat = null; let points = [];
   const total = 8;   // what to protect, then seven questions
+  const PAUSE = 450;   // long enough to see which answer was taken
 
   function show(...nodes) {
     stage.replaceChildren(...nodes);
@@ -151,12 +152,17 @@ function start(stage) {
 
   // One question to a screen; tapping an answer goes on. Back shows the answer that was given.
   function ask(step, label, title, choices, chosen, onPick, onBack, under) {
-    const shown = performance.now();
+    const shown = performance.now(); let answered = false;
     const list = el("div", { class: "tg-choices", role: "group", "aria-labelledby": "qz-t" });
     choices.forEach(([text, hint], i) => {
       const b = el("button", { class: "tg-choice qz-a", type: "button", "aria-pressed": String(i === chosen) },
         el("span", { class: "tg-box" }), el("span", { class: "tg-text" }, el("b", {}, text), ...(hint ? [el("small", {}, hint)] : [])));
-      b.addEventListener("click", () => { if (performance.now() - shown > 300) onPick(i); });   // a double tap must not answer the next one
+      b.addEventListener("click", () => {
+        if (answered || performance.now() - shown < 300) return;   // a double tap must not answer the next one
+        answered = true;
+        for (const other of list.children) other.setAttribute("aria-pressed", String(other === b));
+        setTimeout(() => { if (list.isConnected) onPick(i); }, PAUSE);   // Back pressed meanwhile wins
+      });
       list.append(b);
     });
     const bar = el("div", { class: "qz-bar", role: "progressbar", "aria-valuemin": "1", "aria-valuemax": String(total), "aria-valuenow": String(step), "aria-label": "Progress" },
