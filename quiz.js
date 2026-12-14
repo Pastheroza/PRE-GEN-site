@@ -27,10 +27,10 @@ const ASKS = "Services that follow PRE-GEN ask before they generate.";
 const mine = (what) => `A ToG is your dated, signed \u201cno\u201d to AI, or your terms. ${ASKS} If a ${what} appears, your answer is already on record.`;
 export const CATS = [
   { id: "face", tile: "me", pick: "My face and voice", noun: "fake", about: "you", ticks: PERSON,
-    does: mine("fake"), tip: "Free tip: agree a family code word for urgent calls." },
+    does: mine("fake"), tip: "Tip: agree a family code word for urgent calls." },
   { id: "child", pick: "My child\u2019s face and voice", noun: "fake", about: "your child", ticks: CHILD,
     does: `A ToG for a child is a dated, signed \u201cno\u201d from a parent or legal guardian. ${ASKS} If a fake appears, that answer is already on record.`,
-    tip: "Free tip: agree a family code word for urgent calls." },
+    tip: "Tip: agree a family code word for urgent calls." },
   { id: "brand", tile: "company", pick: "My company or brand", noun: "copy", about: "your brand", ticks: THING, does: mine("copy") },
   { id: "character", tile: "work", pick: "A character or mascot", noun: "copy", about: "your character", ticks: THING,
     does: `${mine("copy")} If a company owns the character, pick \u201cMy company or brand\u201d on the next screen.` },
@@ -39,7 +39,7 @@ export const CATS = [
   { id: "ai", tile: "product", pick: "My AI product or app", noun: "copy", about: "your AI product", ticks: THING, does: mine("copy") },
   { id: "team", tile: "company", pick: "My team, band or agency", noun: "fake", about: "your team", ticks: TEAM,
     does: "Each person\u2019s answer stays theirs. With their consent, your organization can prepare a dated, signed \u201cno\u201d or terms for them.",
-    tip: "Free tip: agree a team code word for money requests.", primary: ["See how it works", ORGS] },
+    tip: "Tip: agree a team code word for money requests.", primary: ["See how it works", ORGS] },
   { id: "provider", pick: "I run an AI service", hint: "I want to ask before generating", ask: true,
     does: "Your service asks a registry before it generates a real person, character or brand, and gets a signed answer.",
     primary: ["Connect your AI", CONNECT] },
@@ -52,6 +52,14 @@ export function score(ticked) { return 1 + ticked.length; }
 export function band(n) { return n <= 2 ? 0 : n <= 5 ? 1 : 2; }
 // What the number means: how likely, in words, as a rough guide.
 export const VERDICT = [(noun) => `A ${noun} is less likely`, (noun) => `A ${noun} could happen`, (noun) => `A ${noun} is likely`];
+const SEEN = 6;   // the seventh tick in every list: faked or copied before
+// What has happened once is never called less likely.
+export function verdict(cat, ticked) { return VERDICT[Math.max(band(score(ticked)), ticked.includes(SEEN) ? 1 : 0)](cat.noun); }
+// The line under the button: where a ToG works, and what it cannot undo.
+export function limits(cat, ticked) {
+  return "Free at prampta.com. It works only where AI services ask."
+    + (ticked.includes(SEEN) ? ` It does not remove ${cat.noun === "copy" ? "copies" : "fakes"} already made.` : "");
+}
 // Why this number: the square everyone has, then the person's own ticks (up to four named, or three and a count).
 export function why(cat, ticked) {
   const base = cat.noun === "copy" ? "Anything can be copied" : "Anyone can be faked";
@@ -150,24 +158,22 @@ function start(stage) {
     const doors = el("div", { class: "tg-actions qz-doors" }, el("a", { class: "btn primary", href: primaryHref }, primaryLabel));
     if (cat.primary && !cat.ask) doors.append(el("a", { class: "btn", href: register }, "Create your ToG"));
     const head = [backLink(() => (cat.ask ? who() : tick()))];
-    let seen = false, shareRow = [];
+    let shareRow = [];
     if (cat.ask) head.push(el("p", { class: "label" }, "For AI services"), el("h2", { class: "qz-q", tabindex: "-1" }, "Ask before you generate"));
     else {
       const n = score(ticked);
-      seen = ticked.includes(6);   // the seventh tick is "faked or copied before" in every list
       const meter = el("div", { class: "qz-meter", "aria-hidden": "true" });
       for (let i = 1; i <= 8; i++) meter.append(el("span", { class: i <= n ? "on" : "" }));
       head.push(el("p", { class: "label" }, "Your ToG Score"),
         el("h2", { class: "qz-score", tabindex: "-1", "aria-label": `ToG Score ${n} of 8` }, String(n), el("small", {}, "/8")),
-        meter, el("p", { class: "qz-verdict" }, VERDICT[band(n)](cat.noun)), el("p", {}, why(cat, ticked)));
+        meter, el("p", { class: "qz-verdict" }, verdict(cat, ticked)), el("p", {}, why(cat, ticked)));
       if (canShare(cat)) {
         const b = el("button", { class: "btn", type: "button" }, "Share my score");
         b.addEventListener("click", () => share(shareText(n), b));
         shareRow = [el("div", { class: "qz-row" }, b)];
       }
     }
-    const note = cat.ask ? "No account needed. About a day of developer work."
-      : "Free at prampta.com. It works only where AI services ask." + (seen ? " It does not remove fakes already made." : "");
+    const note = cat.ask ? "No account needed. About a day of developer work." : limits(cat, ticked);
     const nextStep = el("div", { class: "qz-row" },
       ...(cat.ask ? [] : [el("h3", {}, cat.primary ? "For your organization" : "Put your answer on record")]),
       el("p", {}, cat.does), doors, el("p", { class: "meta" }, note),

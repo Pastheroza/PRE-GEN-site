@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { score, band, why, shareText, canShare, CATS, VERDICT } from "../quiz.js";
+import { score, band, why, verdict, limits, shareText, canShare, CATS, VERDICT } from "../quiz.js";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const js = readFileSync(ROOT + "quiz.js", "utf8");
@@ -62,8 +62,13 @@ test("the doors out carry no answers", () => {
 });
 
 test("the page does not promise what a ToG cannot", () => {
-  assert.match(js, /works only where AI services ask/);
-  assert.match(js, /does not remove fakes already made/);
+  const [person, brand] = [CATS[0], CATS[2]];
+  assert.equal(limits(person, []), "Free at prampta.com. It works only where AI services ask.");
+  assert.match(limits(person, [6]), /does not remove fakes already made\.$/);
+  assert.match(limits(brand, [6]), /does not remove copies already made\.$/);
+  assert.equal(verdict(person, [0]), "A fake is less likely");
+  assert.equal(verdict(person, [6]), "A fake could happen");
+  assert.equal(verdict(brand, [0, 1, 2, 3, 6]), "A copy is likely");
   assert.doesNotMatch(js, /ToG Protocol|your face has been|you have been/i);
 });
 
