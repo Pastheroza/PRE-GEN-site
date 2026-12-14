@@ -114,6 +114,7 @@ const SCREENS = {
   intro() {
     const list = el("div", { class: "tg-registries", "aria-live": "polite" }, el("p", { class: "meta" }, "Loading the signed list of registries…"));
     registries().then((offered) => {
+      offered.sort((a, b) => a.name.localeCompare(b.name));   // by name, so that no registry holds the first place
       list.replaceChildren(el("h2", { class: "label" }, `Available registries (${offered.length})`),
         ...(offered.length ? offered.map((r) => {
           const to = new URL(r.start); to.searchParams.set("path", "tog");

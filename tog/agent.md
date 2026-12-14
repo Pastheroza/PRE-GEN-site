@@ -16,29 +16,29 @@ You may not create an account, accept terms or consent for the person, enter a p
 
 1. Is the ToG for the person themselves, for a company's brand, products or characters, or for a child (then a parent or legal guardian does it)?
 2. Is the person 18 or older? If they are 13 to 17, stop: a parent or guardian must register for them at the registry. Do not build a link with their answers.
-3. What is the answer? **No** (AI may not generate me), **Yes, only what I approve**, or **Yes, within my rules**. **Yes, only what I approve** is recorded, but no registry carries it out yet: PRAMPTA answers every request under it as a No (`deny`, `PG_TERMS_EXCLUDED`).
-4. Which registry? Today: PRAMPTA (https://prampta.com). The list is at https://www.pregen.org/tog/create.
+3. What is the answer? **No** (AI may not generate me), **Yes, only what I approve**, or **Yes, within my rules**. **Yes, only what I approve** is recorded, but no registry carries it out yet: every request under it is answered as a No (`deny`, `PG_TERMS_EXCLUDED`).
+4. Which registry? Show them the list at https://www.pregen.org/tog/create and let them choose. Do not choose for them. The address to open, `tog_start`, is in https://www.pregen.org/registries.json.
 
 ## Step 2. Open the registry
 
 - **A person who says No.** Open this link for them. It carries the answer, and nothing else, in the part after `#`, which is never sent to a server:
 
-  `https://prampta.com/start?path=tog#tog=v1.eyJhZ2UiOiIxOCsiLCJkZWNpc2lvbiI6Im5vIn0`
+  `<tog_start>?path=tog#tog=v1.eyJhZ2UiOiIxOCsiLCJkZWNpc2lvbiI6Im5vIn0`
 
   The registry asks for the person's name and email, makes them sign in or create an account, and issues the code.
-- **Any other answer** (a yes, a company, a parent): open `https://prampta.com/start?path=tog` and tell the person the screens are short: who, answer, what and where, check, account. They choose; you do not.
+- **Any other answer** (a yes, a company, a parent): open `<tog_start>?path=tog` and tell the person the screens are short: who, answer, what and where, check, account. They choose; you do not.
 
 Never put a name, a date of birth, an email or a domain in a link.
 
 ## Step 3. The person gets a pending code
 
-The registry shows a code like `TOG-PRAM-900000037K`. It is **pending**: it permits and forbids nothing until it is confirmed, and it expires after 7 days if it is not.
+The registry shows a code like `TOG-TEST-000001N`. It is **pending**: it permits and forbids nothing until it is confirmed, and it expires after 7 days if it is not.
 
 ## Step 4. Confirm it
 
 - **A person:** put the line below, alone on its own line, on a public page or profile they control (their website, a public account). If they asked you to edit their site, do it. Otherwise tell them where it goes.
 
-  `ToG: TOG-PRAM-900000037K`
+  `ToG: TOG-TEST-000001N`
 
   The registry's page has a button to check it.
 - **A company:** serve `https://<its domain>/.well-known/tog.json` in the form the registry gives on its return page (`record` and `claim` come from the registry; never invent them):

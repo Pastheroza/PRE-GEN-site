@@ -22,7 +22,7 @@ test("the score is 1 plus the ticks, so it runs from 1 to 8 in every category", 
 });
 
 test("Share passes on the score and the quiz address only, and is not offered for a child", () => {
-  assert.equal(shareText(4), "My ToG Score: 4/8\n\u{1F7E6}\u{1F7E6}\u{1F7E6}\u{1F7E6}\u2B1C\u2B1C\u2B1C\u2B1C\nHow easily can AI fake yours? https://www.pregen.org/quiz");
+  assert.equal(shareText(4), "My ToG Score is 4/8: how likely AI is to fake me or copy my work.\nYou can check yours in a minute: https://www.pregen.org/quiz");
   assert.deepEqual(CATS.filter((c) => !canShare(c)).map((c) => c.id), ["child", "provider"]);
 });
 
@@ -45,25 +45,20 @@ test("nothing leaves the page and nothing is stored", () => {
   assert.doesNotMatch(html, /<script(?![^>]*(\bsrc=|ld\+json))[^>]*>|\son[a-z]+=|<img[^>]*src="https?:/);   // CSP: no inline script, no third party
 });
 
-test("the link to prampta.com adds only a fixed tile label, and a child's adds none", () => {
-  const tiles = Object.fromEntries(CATS.map((c) => [c.id, c.tile]));
-  assert.deepEqual(tiles, { face: "me", child: undefined, brand: "company", character: "work", work: "work", product: "product", ai: "product", team: "company", provider: undefined });
-  assert.match(js, /`\$\{REGISTER\}&for=\$\{cat\.tile\}`/);
-});
-
 test("no style attribute is written (CSP style-src 'self')", () => {
   assert.doesNotMatch(js, /style:\s*["'`]|setAttribute\(\s*["']style|\.cssText/);
 });
 
-test("the doors out carry no answers", () => {
-  const links = [...js.matchAll(/const (REGISTER|OTHERS|ORGS|CONNECT) = "([^"]+)"/g)].map((m) => m[2]);
-  assert.deepEqual(links, ["https://www.prampta.com/start?path=tog&src=quiz", "/tog/create", "/organizations", "/connect"]);
-  assert.doesNotMatch(js, /href[^;]*(kind|picks|lv|name)\b.*\+|\?[a-z]+=\$\{/);
+test("the doors out carry no answers and name no registry", () => {
+  const links = [...js.matchAll(/const (CREATE|REGISTRIES|ORGS|CONNECT) = "([^"]+)"/g)].map((m) => m[2]);
+  assert.deepEqual(links, ["/tog/create", "/registries", "/organizations", "/connect"]);
+  assert.doesNotMatch(js, /href[^;]*(kind|picks|ticked|name)\b.*\+|\?[a-z]+=\$\{/);
+  assert.doesNotMatch(js + html, /prampta|https?:\/\/(?!www\.pregen\.org|schema\.org|chatgpt\.com|claude\.ai|github\.com)/i);
 });
 
 test("the page does not promise what a ToG cannot", () => {
   const [person, brand] = [CATS[0], CATS[2]];
-  assert.equal(limits(person, []), "Free at prampta.com. It works only where AI services ask.");
+  assert.equal(limits(person, []), "You choose the registry on the next page. It works only where AI services ask.");
   assert.match(limits(person, [6]), /does not remove fakes already made\.$/);
   assert.match(limits(brand, [6]), /does not remove copies already made\.$/);
   assert.equal(verdict(person, [0]), "A fake is less likely");

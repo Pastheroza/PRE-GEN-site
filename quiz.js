@@ -1,12 +1,10 @@
 // /quiz: what do you want to protect, tick what is true, a score from 1 to 8 for how likely a fake or a copy is, one next step.
 // Everything stays in this page: no storage, no network call, no cookie, no counter (legal.html: "no accounts, analytics, tracking
 // or advertising ... stores nothing in your browser"; test/quiz.test.mjs checks it). The ticks are held in a variable until the page is closed.
-const REGISTER = "https://www.prampta.com/start?path=tog&src=quiz";   // a fixed label so prampta.com can count signups; none of the answers go into the address
-const OTHERS = "/tog/create";                                // the signed list of registries
+const CREATE = "/tog/create";                                // every registry in the signed list, on equal terms: the quiz names none
+const REGISTRIES = "/registries";
 const ORGS = "/organizations";
 const CONNECT = "/connect";
-// The tile prampta.com highlights on its first question: a fixed label for the kind chosen, never the level, the reach or anything scored.
-// A child's choice carries none: it stays on this page.
 
 // Seven things that may be true: [what the person ticks, how the result names it]. One tick is one square of the score.
 const PERSON = [["My photos are online", "photos online"], ["My voice is online", "voice online"], ["Strangers can see my profile", "open profile"],
@@ -26,18 +24,18 @@ const TEAM = [["Our photos are online", "photos online"], ["Our voices are onlin
 const ASKS = "Services that follow PRE-GEN ask before they generate.";
 const mine = (what) => `A ToG is your dated, signed \u201cno\u201d to AI, or your terms. ${ASKS} If a ${what} appears, your answer is already on record.`;
 export const CATS = [
-  { id: "face", tile: "me", pick: "My face and voice", noun: "fake", about: "you", ticks: PERSON,
+  { id: "face", pick: "My face and voice", noun: "fake", about: "you", ticks: PERSON,
     does: mine("fake"), tip: "Tip: agree a family code word for urgent calls." },
   { id: "child", pick: "My child\u2019s face and voice", noun: "fake", about: "your child", ticks: CHILD,
     does: `A ToG for a child is a dated, signed \u201cno\u201d from a parent or legal guardian. ${ASKS} If a fake appears, that answer is already on record.`,
     tip: "Tip: agree a family code word for urgent calls." },
-  { id: "brand", tile: "company", pick: "My company or brand", noun: "copy", about: "your brand", ticks: THING, does: mine("copy") },
-  { id: "character", tile: "work", pick: "A character or mascot", noun: "copy", about: "your character", ticks: THING,
-    does: `${mine("copy")} If a company owns the character, pick \u201cMy company or brand\u201d on the next screen.` },
-  { id: "work", tile: "work", pick: "Art, music, film or design", noun: "copy", about: "your work", ticks: THING, does: `${mine("copy")} One ToG covers one work.` },
-  { id: "product", tile: "product", pick: "A product or 3D design", noun: "copy", about: "your product", ticks: THING, does: mine("copy") },
-  { id: "ai", tile: "product", pick: "My AI product or app", noun: "copy", about: "your AI product", ticks: THING, does: mine("copy") },
-  { id: "team", tile: "company", pick: "My team, band or agency", noun: "fake", about: "your team", ticks: TEAM,
+  { id: "brand", pick: "My company or brand", noun: "copy", about: "your brand", ticks: THING, does: mine("copy") },
+  { id: "character", pick: "A character or mascot", noun: "copy", about: "your character", ticks: THING,
+    does: mine("copy") },
+  { id: "work", pick: "Art, music, film or design", noun: "copy", about: "your work", ticks: THING, does: `${mine("copy")} One ToG covers one work.` },
+  { id: "product", pick: "A product or 3D design", noun: "copy", about: "your product", ticks: THING, does: mine("copy") },
+  { id: "ai", pick: "My AI product or app", noun: "copy", about: "your AI product", ticks: THING, does: mine("copy") },
+  { id: "team", pick: "My team, band or agency", noun: "fake", about: "your team", ticks: TEAM,
     does: "Each person\u2019s answer stays theirs. With their consent, your organization can prepare a dated, signed \u201cno\u201d or terms for them.",
     tip: "Tip: agree a team code word for money requests.", primary: ["See how it works", ORGS] },
   { id: "provider", pick: "I run an AI service", hint: "I want to ask before generating", ask: true,
@@ -57,7 +55,7 @@ const SEEN = 6;   // the seventh tick in every list: faked or copied before
 export function verdict(cat, ticked) { return VERDICT[Math.max(band(score(ticked)), ticked.includes(SEEN) ? 1 : 0)](cat.noun); }
 // The line under the button: where a ToG works, and what it cannot undo.
 export function limits(cat, ticked) {
-  return "Free at prampta.com. It works only where AI services ask."
+  return "You choose the registry on the next page. It works only where AI services ask."
     + (ticked.includes(SEEN) ? ` It does not remove ${cat.noun === "copy" ? "copies" : "fakes"} already made.` : "");
 }
 // Why this number: the square everyone has, then the person's own ticks (up to four named, or three and a count).
@@ -70,7 +68,7 @@ export function why(cat, ticked) {
   return `${base}: 1 square. Your ticks add ${k}: ${named}${k > shown ? ` and ${k - shown} more` : ""}.`;
 }
 // What Share passes on: the score and the quiz address, none of the answers. A parent's result about a child is never offered.
-export function shareText(n) { return `My ToG Score: ${n}/8\n${"\u{1F7E6}".repeat(n)}${"\u2B1C".repeat(8 - n)}\nHow easily can AI fake yours? https://www.pregen.org/quiz`; }
+export function shareText(n) { return `My ToG Score is ${n}/8: how likely AI is to fake me or copy my work.\nYou can check yours in a minute: https://www.pregen.org/quiz`; }
 export function canShare(cat) { return !cat.ask && cat.id !== "child"; }
 
 // What the number means, two scores to a step: a short verdict and one sentence.
@@ -153,10 +151,9 @@ function start(stage) {
   }
   function result() {
     document.onkeydown = null;
-    const register = cat.tile ? `${REGISTER}&for=${cat.tile}` : REGISTER;
-    const [primaryLabel, primaryHref] = cat.primary || ["Create your ToG", register];
+    const [primaryLabel, primaryHref] = cat.primary || ["Create your ToG", CREATE];
     const doors = el("div", { class: "tg-actions qz-doors" }, el("a", { class: "btn primary", href: primaryHref }, primaryLabel));
-    if (cat.primary && !cat.ask) doors.append(el("a", { class: "btn", href: register }, "Create your ToG"));
+    if (cat.primary && !cat.ask) doors.append(el("a", { class: "btn", href: CREATE }, "Create your ToG"));
     const head = [backLink(() => (cat.ask ? who() : tick()))];
     let shareRow = [];
     if (cat.ask) head.push(el("p", { class: "label" }, "For AI services"), el("h2", { class: "qz-q", tabindex: "-1" }, "Ask before you generate"));
@@ -177,7 +174,7 @@ function start(stage) {
     const nextStep = el("div", { class: "qz-row" },
       ...(cat.ask ? [] : [el("h3", {}, cat.primary ? "For your organization" : "Put your answer on record")]),
       el("p", {}, cat.does), doors, el("p", { class: "meta" }, note),
-      el("p", { class: "meta" }, el("a", { href: OTHERS }, cat.ask ? "See the registries" : "Other registries")));
+      ...(cat.ask ? [el("p", { class: "meta" }, el("a", { href: REGISTRIES }, "See the registries"))] : []));
     show(...head, nextStep, ...(cat.tip ? [el("p", {}, cat.tip)] : []), ...shareRow, el("p", { class: "meta" }, "Your answers were not sent or saved."));
   }
   who();
