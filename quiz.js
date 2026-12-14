@@ -68,7 +68,7 @@ export function why(cat, ticked) {
   return `${base}: 1 square. Your ticks add ${k}: ${named}${k > shown ? ` and ${k - shown} more` : ""}.`;
 }
 // What Share passes on: the score and the quiz address, none of the answers. A parent's result about a child is never offered.
-export function shareText(n) { return `My ToG Score is ${n}/8: ${VERDICT[band(n)]("fake or copy").replace(/^A /, "an AI ")}.\nYou can check yours in a minute: https://www.pregen.org/quiz`; }
+export function shareText(n) { return `PRE-GEN ToG Score: ${n}/8. ${VERDICT[band(n)]("fake or copy").replace(/^A /, "An AI ")}.\nhttps://www.pregen.org/quiz`; }
 export function canShare(cat) { return !cat.ask && cat.id !== "child"; }
 
 // What the number means, two scores to a step: a short verdict and one sentence.
