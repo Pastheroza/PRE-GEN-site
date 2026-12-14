@@ -1,6 +1,6 @@
-// /quiz: what do you want to protect, three short questions, one score from 1 to 8, one door. Everything stays in this page: no
-// storage, no network call, no cookie, no counter (legal.html: "no accounts, analytics, tracking or advertising ... stores
-// nothing in your browser"; test/quiz.test.mjs checks it). The answers are held in a variable until the page is closed.
+// /quiz: what do you want to protect, three short questions, a score from 1 to 8 with what it means, one next step. Everything stays
+// in this page: no storage, no network call, no cookie, no counter (legal.html: "no accounts, analytics, tracking or advertising ...
+// stores nothing in your browser"; test/quiz.test.mjs checks it). The answers are held in a variable until the page is closed.
 const REGISTER = "https://www.prampta.com/start?path=tog&src=quiz";   // a fixed label so prampta.com can count signups; none of the answers go into the address
 const OTHERS = "/tog/create";                                // the signed list of registries
 const ORGS = "/organizations";
@@ -8,71 +8,62 @@ const CONNECT = "/connect";
 // The tile prampta.com highlights on its first question: a fixed label for the kind chosen, never the level, the reach or anything scored.
 // A child's choice carries none: it stays on this page.
 
-// Only what a ToG can state today. `the` fills the result sentences; `pick` repeats the label of the tile on prampta.com/start.
+// Only what a ToG can state today. `the` fills the result sentence; `asks` are the three questions: audience, what is online, a seen fake.
 export const CATS = [
-  { id: "face", tile: "me", pick: "My face and voice", reach: "people", the: "your face and voice", copy: "Have you seen or heard a fake of you made with AI, such as a deepfake or a cloned voice?",
-    out: "How much of your face and voice is online?",
-    does: "A ToG records your answer, no or on your terms, in a registry. AI services that follow PRE-GEN ask the registry before they generate you, and get a signed answer. Registering is free.",
-    next: "" },
-  { id: "child", pick: "My child\u2019s face and voice", reach: "people", the: "your child\u2019s face and voice", copy: "Have you seen or heard a fake of your child made with AI, such as a deepfake or a cloned voice?",
-    out: "How much of your child\u2019s face and voice is online?",
-    does: "A parent or legal guardian makes the statement for a child, and it can only be No. AI services that follow PRE-GEN ask the registry before they generate the child, and get a signed answer. Registering is free.",
-    next: "A child\u2019s statement is made by a parent or legal guardian." },
-  { id: "brand", tile: "company", pick: "My company or brand: name, logo", reach: "fans", the: "your brand", copy: "Have you seen AI copies of your brand or products?",
-    out: "How much of your brand is already public?",
-    does: "A ToG is your company\u2019s public, signed statement about its name, logo and products. You prove it with a file on your website, and AI services that follow PRE-GEN can read it. Registering is free.",
-    next: "" },
-  { id: "character", tile: "work", pick: "A character or mascot: drawn, written or AI-made", reach: "fans", the: "your character", copy: "Have you seen AI copies of your character?",
-    out: "How much of your character is already public?",
-    does: "A ToG is a public, signed statement about the character. AI services that follow PRE-GEN can read it before they generate it. Registering is free.",
-    next: "Pick \u201cMy company or brand\u201d on the next screen instead if a company owns it." },
-  { id: "work", tile: "work", pick: "A creative work: pictures, songs, films, designs", reach: "buyers", the: "your work", copy: "Have you seen AI copies of your work?",
-    out: "How much of your work is already published?",
-    does: "A ToG is a public, signed statement about a work, one statement for each work. AI services that follow PRE-GEN can read it before they generate it. Registering is free.",
-    next: "" },
-  { id: "product", tile: "product", pick: "A product, invention or 3D design: a device, a game, a model", reach: "buyers", the: "your product", copy: "Have you seen AI pictures or models copying your product?",
-    out: "How much of your product has been shown in public?",
-    does: "A ToG is a public, signed statement about a product, its name and its look. AI services that follow PRE-GEN can read it before they make pictures, video or 3D of it. Registering is free.",
-    next: "" },
-  { id: "ai", tile: "product", pick: "My AI product or app: its name, look and what it outputs", reach: "buyers", the: "your AI product", copy: "Have you seen AI copies of your product, such as look-alike apps or clones of its output?",
-    out: "How much of your AI product is already public?",
-    does: "A ToG is a public, signed statement about your product, its name and its look. AI services that follow PRE-GEN can read it before they make pictures, video or 3D of it. Registering is free.",
-    next: "" },
-  { id: "team", tile: "company", pick: "A team, band, agency or its roster", reach: "fans", the: "your team", copy: "Have you seen AI fakes of your people?",
-    out: "How much of your people\u2019s faces and voices is online?",
-    does: "Each person\u2019s answer stays theirs. The organization can prepare a No or terms for them, with their consent. Registering is free.",
-    next: "", primary: ["See how it works for organizations", ORGS] },
-  { id: "provider", pick: "I run an AI service and want to ask before generating", reach: null, the: "", copy: "", out: "", ask: true,
-    does: "A service that follows PRE-GEN asks the registry before it generates a named person, character or brand, and gets a signed answer. You need no account at any registry. For a developer it is about a day of work.",
-    next: "", primary: ["Connect your AI", CONNECT] },
+  { id: "face", tile: "me", pick: "My face and voice", the: "your face and voice",
+    asks: ["How many people see you online?", "How much of your face and voice is online?", "Have you seen an AI fake of you?"],
+    does: "A ToG is your public, signed answer to AI services: no, or yes on your terms." },
+  { id: "child", pick: "My child\u2019s face and voice", the: "your child\u2019s face and voice",
+    asks: ["How many people see your child online?", "How much of your child\u2019s face and voice is online?", "Have you seen an AI fake of your child?"],
+    does: "A parent or legal guardian signs a child\u2019s ToG, and it is always a No to AI services." },
+  { id: "brand", tile: "company", pick: "My company or brand", the: "your brand",
+    asks: ["How many people follow or buy your brand?", "How much of your brand is public?", "Have you seen an AI fake of your brand?"],
+    does: "A ToG is your company\u2019s public, signed answer on its name and logo: no, or yes on your terms." },
+  { id: "character", tile: "work", pick: "A character or mascot", the: "your character",
+    asks: ["How many people know your character?", "How much of your character is public?", "Have you seen an AI copy of your character?"],
+    does: "A ToG is your public, signed answer on your character: no, or yes on your terms. If a company owns it, pick \u201cMy company or brand\u201d on the next screen." },
+  { id: "work", tile: "work", pick: "Art, music, film or design", the: "your work",
+    asks: ["How many people have seen or heard your work?", "How much of your work is published?", "Have you seen an AI copy of your work?"],
+    does: "A ToG is your public, signed answer on one work: no, or yes on your terms." },
+  { id: "product", tile: "product", pick: "A product or 3D design", the: "your product",
+    asks: ["How many people know your product?", "How much of your product is public?", "Have you seen an AI copy of your product?"],
+    does: "A ToG is your public, signed answer on your product\u2019s name and look: no, or yes on your terms." },
+  { id: "ai", tile: "product", pick: "My AI product or app", the: "your AI product",
+    asks: ["How many people use or follow your product?", "How much of your product is public?", "Have you seen an AI copy of your product?"],
+    does: "A ToG is your public, signed answer on your product\u2019s name and look: no, or yes on your terms." },
+  { id: "team", tile: "company", pick: "My team, band or agency", the: "your team\u2019s faces and voices",
+    asks: ["How many people follow your team?", "How much of your team\u2019s faces and voices is online?", "Have you seen an AI fake of your people?"],
+    does: "Each person\u2019s answer stays theirs. With their consent, your organization can prepare it for them.",
+    primary: ["See how it works", ORGS] },
+  { id: "provider", pick: "I run an AI service", hint: "I want to ask before generating", ask: true,
+    does: "Your service asks a registry before it generates a real person, character or brand, and gets a signed answer.",
+    primary: ["Connect your AI", CONNECT] },
 ];
 
-const WHO = { title: "What do you want to protect?", choices: CATS.map((c, i) => [c.pick, i]) };
-const REACH = {
-  people: ["How many people follow you or see your face online?", "Fewer than 1,000", "1,000 to 100,000", "100,000 to 1 million", "More than 1 million"],
-  fans: ["How many customers, fans or followers does it have?", "Fewer than 1,000", "1,000 to 100,000", "100,000 to 1 million", "More than 1 million"],
-  buyers: ["How many people see, use or buy it?", "Fewer than 1,000", "1,000 to 100,000", "100,000 to 1 million", "More than 1 million"],
-};
+const WHO = { title: "What do you want to protect?", choices: CATS.map((c, i) => [c.pick, i, c.hint]) };
+const AUDIENCE = ["Under 1,000", "1,000 to 100,000", "100,000 to 1 million", "Over 1 million"];
 function ASK(cat) {
-  const r = REACH[cat.reach];
+  const [audience, online, fake] = cat.asks;
   return [
-    { title: r[0], choices: r.slice(1).map((t, i) => [t, i]) },
-    { title: cat.out, choices: [["Hardly any: it is not out yet", 0], ["Some of it", 1], ["Most of it", 2], ["All of it, and widely shared", 3]] },
-    { title: cat.copy, choices: [["Yes", 1], ["Not that I know of", 0], ["I would rather not say", 0]] },
+    { title: audience, choices: AUDIENCE.map((t, i) => [t, i]) },
+    { title: online, choices: [["Almost none", 0], ["Some of it", 1], ["Most of it", 2], ["All of it, widely shared", 3]] },
+    { title: fake, choices: [["Yes", 1], ["No", 0], ["Prefer not to say", 0]] },
   ];
 }
 
 // The ToG Score: 1, plus reach (0 to 3), plus how much is out there (0 to 3), plus a seen fake (0 or 1). From the answers only.
 export function score(cat, picks) { return ASK(cat).reduce((sum, q, i) => sum + q.choices[picks[i]][1], 1); }
-export function band(n) { return n <= 2 ? 0 : n <= 6 ? 1 : 2; }
+export function band(n) { return Math.ceil(n / 2) - 1; }
 // What Share passes on: the score and the quiz address, none of the answers. A parent's result about a child is never offered.
 export function shareText(n) { return `My ToG Score: ${n}/8\n${"\u{1F7E6}".repeat(n)}${"\u2B1C".repeat(8 - n)}\nHow easily can AI fake yours? https://www.pregen.org/quiz`; }
 export function canShare(cat) { return !cat.ask && cat.id !== "child"; }
 
+// What the number means, two scores to a step: a short verdict and one sentence.
 export const RESULT = [
-  (the) => `Few people know about ${the}, and there is little for an AI to copy. A copy is less likely, but a few pictures are enough to make one.`,
-  (the) => `There is enough of ${the} for an AI to work from. Someone could ask an AI for it today, and the AI has no one to ask.`,
-  (the) => `Plenty of ${the} is out there to copy, and many people would believe a fake.`,
+  { label: "Harder to fake", text: (the) => `AI has little of ${the} to learn from, so a good fake takes more work.` },
+  { label: "Can be faked", text: (the) => `AI could make a rough copy of ${the}.` },
+  { label: "Easy to fake", text: (the) => `AI could make a believable fake of ${the}.` },
+  { label: "Very easy to fake", text: (the) => `AI could make a very realistic fake of ${the}.` },
 ];
 
 // The phone's own share menu; where there is none, copy; where copying is refused (some in-app browsers), show the text.
@@ -96,30 +87,39 @@ function start(stage) {
   const total = 4;
   let keys = "";
 
+  function show(...nodes) {
+    stage.replaceChildren(...nodes);
+    stage.querySelector("h2").focus({ preventScroll: true });
+    scrollTo(0, 0);   // a long screen must not leave the next one scrolled halfway
+  }
+  function backLink(onBack) {
+    const b = el("button", { class: "tg-back", type: "button" }, "Back");
+    b.addEventListener("click", onBack);
+    return b;
+  }
+
   function ask(step, q, chosen, onNext, onBack) {
     let pick = chosen;
     const name = "qz" + step;
     const title = el("h2", { class: "qz-q", tabindex: "-1" }, q.title);
     const list = el("div", { class: "tg-choices", role: "radiogroup", "aria-labelledby": "qz-t" });
     title.id = "qz-t";
-    const next = el("button", { class: "btn primary", type: "button" }, step === total ? "See my result" : "Next");
+    const next = el("button", { class: "btn primary", type: "button" }, step === total ? "See my score" : "Next");
     const sync = () => { next.disabled = pick === undefined || pick === null; };
     q.choices.forEach((c, i) => {
       const input = el("input", { type: "radio", name, value: String(i) });
       if (pick === i) input.checked = true;
       input.addEventListener("change", () => { pick = i; sync(); });
       list.append(el("label", { class: "tg-choice" }, input, el("span", { class: "tg-box" }),
-        el("span", { class: "tg-text" }, el("b", {}, c[0]))));
+        el("span", { class: "tg-text" }, el("b", {}, c[0]), ...(c[2] ? [el("small", {}, c[2])] : []))));
     });
-    const actions = el("div", { class: "tg-actions" }, next);
-    if (onBack) { const back = el("button", { class: "btn", type: "button" }, "Back"); back.addEventListener("click", onBack); actions.append(back); }
     next.addEventListener("click", () => { if (pick !== undefined && pick !== null) onNext(pick); });
     sync();
     const bar = el("div", { class: "qz-bar", role: "progressbar", "aria-valuemin": "1", "aria-valuemax": String(total), "aria-valuenow": String(step), "aria-label": "Progress" },
       el("span"));   // width set below through the CSSOM: style-src 'self' forbids a style attribute
     bar.firstChild.style.width = `${(step / total) * 100}%`;
-    stage.replaceChildren(el("p", { class: "label" }, `Question ${step} of ${total}`), bar, title, list, actions);
-    title.focus({ preventScroll: true });
+    show(...(onBack ? [backLink(onBack)] : []), el("p", { class: "label" }, `${step} of ${total}`), bar, title, list,
+      el("div", { class: "qz-next" }, next));
     // The letters A, B, C... choose; Enter goes on.
     keys = "abcdefghi".slice(0, q.choices.length);
     document.onkeydown = (e) => {
@@ -143,33 +143,34 @@ function start(stage) {
   function result() {
     document.onkeydown = null;
     const register = cat.tile ? `${REGISTER}&for=${cat.tile}` : REGISTER;
-    const [primaryLabel, primaryHref] = cat.primary || ["Get your ToG, free", register];
-    const doors = el("div", { class: "tg-actions" }, el("a", { class: "btn primary", href: primaryHref }, primaryLabel));
-    if (cat.ask) doors.append(el("a", { class: "btn", href: OTHERS }, "See the registries"));
-    else { if (cat.primary) doors.append(el("a", { class: "btn", href: register }, "Get your ToG, free")); doors.append(el("a", { class: "btn", href: OTHERS }, "Choose another registry")); }
-    const fine = el("p", { class: "meta tg-fine" }, "Your answers stayed on this page. Nothing was sent or saved.");
-    let head = [];
-    if (!cat.ask) {
+    const [primaryLabel, primaryHref] = cat.primary || ["Create your ToG", register];
+    const doors = el("div", { class: "tg-actions qz-doors" }, el("a", { class: "btn primary", href: primaryHref }, primaryLabel));
+    if (cat.primary && !cat.ask) doors.append(el("a", { class: "btn", href: register }, "Create your ToG"));
+    const head = [backLink(() => (cat.ask ? who() : question(2)))];
+    let seen = false, shareRow = [];
+    if (cat.ask) head.push(el("p", { class: "label" }, "For AI services"), el("h2", { class: "qz-q", tabindex: "-1" }, "Ask before you generate"));
+    else {
       const n = score(cat, picks);
-      const yes = ASK(cat)[2].choices[picks[2]][0] === "Yes";
-      const meter = el("div", { class: "qz-meter", role: "img", "aria-label": `ToG Score ${n} of 8` });
+      seen = ASK(cat)[2].choices[picks[2]][1] === 1;
+      const meter = el("div", { class: "qz-meter", "aria-hidden": "true" });
       for (let i = 1; i <= 8; i++) meter.append(el("span", { class: i <= n ? "on" : "" }));
-      head = [el("p", { class: "label" }, "Your result"), el("h2", { class: "qz-q", tabindex: "-1" }, `ToG Score: ${n}/8`), meter,
-        el("p", { class: "meta" }, "1 is hard to fake, 8 is easy."), el("p", { class: "lede" }, RESULT[band(n)](cat.the)),
-        ...(yes ? [el("p", {}, "You said you have seen a fake. A ToG does not remove fakes that already exist.")] : [])];
+      const { label, text } = RESULT[band(n)];
+      head.push(el("p", { class: "label" }, "Your ToG Score"),
+        el("h2", { class: "qz-score", tabindex: "-1", "aria-label": `ToG Score ${n} of 8` }, String(n), el("small", {}, "/8")),
+        meter, el("p", { class: "qz-verdict" }, label), el("p", {}, text(cat.the)));
       if (canShare(cat)) {
         const b = el("button", { class: "btn", type: "button" }, "Share my score");
         b.addEventListener("click", () => share(shareText(n), b));
-        head.push(el("div", { class: "tg-actions" }, b));
+        shareRow = [el("div", { class: "qz-row" }, b)];
       }
-    } else head = [el("p", { class: "label" }, "Your result"), el("h2", { class: "qz-q", tabindex: "-1" }, "Ask first, with no account")];
-    stage.replaceChildren(...head,
-      el("h3", {}, cat.ask ? "What asking looks like" : "What a ToG does"),
-      el("p", {}, cat.does),
-      ...(cat.next ? [el("p", {}, cat.next)] : []),
-      el("p", { class: "meta" }, "It works where services choose to ask. It does not stop a service that never asks."),
-      doors, fine);
-    stage.querySelector("h2").focus({ preventScroll: true });
+    }
+    const note = cat.ask ? "No account needed. About a day of developer work."
+      : "Free at prampta.com. It works only where AI services ask." + (seen ? " It does not remove fakes already made." : "");
+    const nextStep = el("div", { class: "qz-row" },
+      ...(cat.ask ? [] : [el("h3", {}, cat.primary ? "For your organization" : "Put your answer on record")]),
+      el("p", {}, cat.does), doors, el("p", { class: "meta" }, note),
+      el("p", { class: "meta" }, el("a", { href: OTHERS }, cat.ask ? "See the registries" : "Other registries")));
+    show(...head, nextStep, ...shareRow, el("p", { class: "meta" }, "Your answers were not sent or saved."));
   }
   who();
 }

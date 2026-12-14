@@ -17,11 +17,11 @@ test("the score runs from 1 to 8 and every value can be reached, in every catego
     const all = new Set();
     for (let a = 0; a < 4; a++) for (let m = 0; m < 4; m++) for (let f = 0; f < 3; f++) all.add(score(c, [a, m, f]));
     assert.deepEqual([...all].sort(), [1, 2, 3, 4, 5, 6, 7, 8]);
-    assert.equal(score(c, [0, 0, 1]), 1);   // "Not that I know of" and "I would rather not say" score nothing
+    assert.equal(score(c, [0, 0, 1]), 1);   // "No" and "Prefer not to say" score nothing
     assert.equal(score(c, [0, 0, 2]), 1);
     assert.equal(score(c, [3, 3, 0]), 8);
   }
-  assert.deepEqual([1, 2, 3, 6, 7, 8].map(band), [0, 0, 1, 1, 2, 2]);
+  assert.deepEqual([1, 2, 3, 4, 5, 6, 7, 8].map(band), [0, 0, 1, 1, 2, 2, 3, 3]);
 });
 
 test("Share passes on the score and the quiz address only, and is not offered for a child", () => {
@@ -29,11 +29,11 @@ test("Share passes on the score and the quiz address only, and is not offered fo
   assert.deepEqual(CATS.filter((c) => !canShare(c)).map((c) => c.id), ["child", "provider"]);
 });
 
-test("every category has a pick, a ToG sentence and a result for each band", () => {
+test("every category has a pick, a ToG sentence and a verdict for each score", () => {
   assert.equal(CATS.length, 9);
-  for (const c of CATS) { assert.ok(c.pick && c.does, c.id); assert.ok(c.ask || (c.the && c.next !== undefined), c.id); }
-  assert.equal(RESULT.length, 3);
-  for (const c of ask) for (const text of RESULT) assert.ok(text(c.the).length > 40);
+  for (const c of CATS) { assert.ok(c.pick && c.does, c.id); assert.ok(c.ask || (c.the && c.asks.length === 3), c.id); }
+  assert.equal(RESULT.length, 4);
+  for (const c of ask) for (let n = 1; n <= 8; n++) { const r = RESULT[band(n)]; assert.ok(r.label && r.text(c.the).includes(c.the), c.id); }
 });
 
 test("nothing leaves the page and nothing is stored", () => {
@@ -58,8 +58,8 @@ test("the doors out carry no answers", () => {
 });
 
 test("the page does not promise what a ToG cannot", () => {
-  assert.match(js, /does not stop a service that never asks/);
-  assert.match(js, /does not remove fakes that already exist/);
+  assert.match(js, /works only where AI services ask/);
+  assert.match(js, /does not remove fakes already made/);
   assert.doesNotMatch(js, /ToG Protocol|your face has been|you have been/i);
 });
 
