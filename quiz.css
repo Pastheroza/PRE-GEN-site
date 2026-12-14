@@ -1,20 +1,34 @@
-/* /quiz: one question per screen, then the score. Reuses the .tg-* flow from styles.css; the rest is below. */
+/* /quiz: one question per screen, then the score taken apart. Reuses the .tg-* flow from styles.css; the rest is below. */
 .qz { max-width: 720px; }
 .qz .tg-back { margin: 0 0 8px; }
 .qz-q { max-width: 18em; margin: 0 0 20px; padding: 0; border: 0; font: 400 clamp(28px, 4.4vw, 44px)/1.15 var(--serif); letter-spacing: -0.01em; }
 .qz-q:focus, .qz-score:focus { outline: none; }
 .qz-bar { height: 4px; margin: 0 0 24px; background: var(--soft); }
 .qz-bar span { display: block; height: 100%; background: var(--blue); }
-.qz .tg-choice { padding: 14px 12px; }
-/* Next stays in reach under a long list. */
-.qz-next { position: sticky; bottom: 0; padding: 16px 0 12px; background: var(--bg); }
-.qz-next .btn { width: 100%; max-width: 360px; }
+/* An answer is a button: tapping it goes on. */
+.qz-a { width: 100%; padding: 16px 12px; border-width: 0 0 1px; background: none; color: inherit; font: inherit; text-align: left; }
+.qz-a .tg-box { border-radius: 50%; }
+@media (hover: none) { .qz-a:hover { background: none; } }   /* a phone keeps :hover under the finger: it would look chosen */
+.qz-a[aria-pressed="true"] { background: var(--wash); box-shadow: inset 3px 0 0 var(--blue); }
+.qz-a[aria-pressed="true"] .tg-box { border-color: var(--blue); background: var(--blue); box-shadow: inset 0 0 0 4px var(--bg); }
+.qz-under { margin: 20px 0 0; }
+.qz-q + .qz-under { margin: -8px 0 20px; }
 .qz-score { margin: 0 0 16px; padding: 0; border: 0; color: var(--blue); font: 400 112px/1 var(--serif); }
 .qz-score small { margin-left: 4px; color: var(--muted); font-size: 34px; }
 .qz-meter { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; max-width: 360px; margin: 0 0 20px; }
 .qz-meter span { height: 12px; background: var(--soft); }
 .qz-meter span.on { background: var(--blue); }
 .qz-verdict { margin: 0 0 6px; font-size: 22px; font-weight: 600; line-height: 1.3; }
+.qz-parts { margin: 24px 0 0; }
+.qz-parts > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 12px; padding: 12px 0; border-top: 1px solid var(--soft); }
+.qz-parts dt { font-weight: 600; }
+.qz-parts dd { display: flex; align-items: center; gap: 8px; margin: 0; }
+.qz-parts dd.meta { flex-basis: 100%; }
+.qz-dots { display: flex; gap: 3px; }
+.qz-dots i { width: 14px; height: 8px; background: var(--soft); }
+.qz-dots i.on { background: var(--blue); }
+.qz-row ul { margin: 0; padding-left: 20px; }
+.qz-row li { margin: 0 0 8px; }
 .qz-row { margin: 24px 0; padding-top: 24px; border-top: 1px solid var(--soft); }
 .qz h3 { margin: 0 0 8px; font-size: 21px; }
 .qz-doors { margin: 20px 0 12px; gap: 12px; }
