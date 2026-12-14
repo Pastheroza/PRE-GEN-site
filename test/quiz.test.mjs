@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { level, points, CATS, RESULT } from "../quiz.js";
+import { score, band, shareText, canShare, CATS, RESULT } from "../quiz.js";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const js = readFileSync(ROOT + "quiz.js", "utf8");
@@ -11,20 +11,29 @@ const html = readFileSync(ROOT + "quiz.html", "utf8");
 
 const ask = CATS.filter((c) => !c.ask);
 
-test("three levels from the points; the lowest and highest answers land on the ends, in every category", () => {
-  assert.deepEqual([0, 2, 3, 5, 6, 9].map(level), [0, 0, 1, 1, 2, 2]);
+test("the score runs from 1 to 8 and every value can be reached, in every category", () => {
   assert.equal(ask.length, 8);
   for (const c of ask) {
-    assert.equal(level(points(c, [0, 0, 1])), 0);   // "I would rather not say" / "Not that I know of" score nothing
-    assert.equal(level(points(c, [3, 3, 0])), 2);   // top two answers and a seen fake
+    const all = new Set();
+    for (let a = 0; a < 4; a++) for (let m = 0; m < 4; m++) for (let f = 0; f < 3; f++) all.add(score(c, [a, m, f]));
+    assert.deepEqual([...all].sort(), [1, 2, 3, 4, 5, 6, 7, 8]);
+    assert.equal(score(c, [0, 0, 1]), 1);   // "Not that I know of" and "I would rather not say" score nothing
+    assert.equal(score(c, [0, 0, 2]), 1);
+    assert.equal(score(c, [3, 3, 0]), 8);
   }
+  assert.deepEqual([1, 2, 3, 6, 7, 8].map(band), [0, 0, 1, 1, 2, 2]);
 });
 
-test("every category has a pick, a ToG sentence and a result for each level", () => {
+test("Share passes on the score and the quiz address only, and is not offered for a child", () => {
+  assert.equal(shareText(4), "My ToG Score: 4/8\n\u{1F7E6}\u{1F7E6}\u{1F7E6}\u{1F7E6}\u2B1C\u2B1C\u2B1C\u2B1C\nHow easily can AI fake yours? https://www.pregen.org/quiz");
+  assert.deepEqual(CATS.filter((c) => !canShare(c)).map((c) => c.id), ["child", "provider"]);
+});
+
+test("every category has a pick, a ToG sentence and a result for each band", () => {
   assert.equal(CATS.length, 9);
   for (const c of CATS) { assert.ok(c.pick && c.does, c.id); assert.ok(c.ask || (c.the && c.next !== undefined), c.id); }
   assert.equal(RESULT.length, 3);
-  for (const c of ask) for (const [, text] of RESULT) assert.ok(text(c.the).length > 40);
+  for (const c of ask) for (const text of RESULT) assert.ok(text(c.the).length > 40);
 });
 
 test("nothing leaves the page and nothing is stored", () => {

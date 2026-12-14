@@ -1,4 +1,4 @@
-// /quiz: what do you want to protect, three short questions, one level, one door. Everything stays in this page: no
+// /quiz: what do you want to protect, three short questions, one score from 1 to 8, one door. Everything stays in this page: no
 // storage, no network call, no cookie, no counter (legal.html: "no accounts, analytics, tracking or advertising ... stores
 // nothing in your browser"; test/quiz.test.mjs checks it). The answers are held in a variable until the page is closed.
 const REGISTER = "https://www.prampta.com/start?path=tog&src=quiz";   // a fixed label so prampta.com can count signups; none of the answers go into the address
@@ -58,19 +58,31 @@ function ASK(cat) {
   return [
     { title: r[0], choices: r.slice(1).map((t, i) => [t, i]) },
     { title: cat.out, choices: [["Hardly any: it is not out yet", 0], ["Some of it", 1], ["Most of it", 2], ["All of it, and widely shared", 3]] },
-    { title: cat.copy, choices: [["Yes", 2], ["Not that I know of", 0], ["I would rather not say", 0]] },
+    { title: cat.copy, choices: [["Yes", 1], ["Not that I know of", 0], ["I would rather not say", 0]] },
   ];
 }
 
-// 0 to 8 points. Three levels; the number itself is never shown.
-export function level(points) { return points <= 2 ? 0 : points <= 5 ? 1 : 2; }
-export function points(cat, picks) { return ASK(cat).reduce((sum, q, i) => sum + q.choices[picks[i]][1], 0); }
+// The ToG Score: 1, plus reach (0 to 3), plus how much is out there (0 to 3), plus a seen fake (0 or 1). From the answers only.
+export function score(cat, picks) { return ASK(cat).reduce((sum, q, i) => sum + q.choices[picks[i]][1], 1); }
+export function band(n) { return n <= 2 ? 0 : n <= 6 ? 1 : 2; }
+// What Share passes on: the score and the quiz address, none of the answers. A parent's result about a child is never offered.
+export function shareText(n) { return `My ToG Score: ${n}/8\n${"\u{1F7E6}".repeat(n)}${"\u2B1C".repeat(8 - n)}\nHow easily can AI fake yours? https://www.pregen.org/quiz`; }
+export function canShare(cat) { return !cat.ask && cat.id !== "child"; }
 
 export const RESULT = [
-  ["Low", (the) => `Few people know about ${the}, and there is little for an AI to copy. A copy is less likely, but a few pictures are enough to make one.`],
-  ["Medium", (the) => `There is enough of ${the} for an AI to work from. Someone could ask an AI for it today, and the AI has no one to ask.`],
-  ["High", (the) => `Plenty of ${the} is out there to copy, and many people would believe a fake.`],
+  (the) => `Few people know about ${the}, and there is little for an AI to copy. A copy is less likely, but a few pictures are enough to make one.`,
+  (the) => `There is enough of ${the} for an AI to work from. Someone could ask an AI for it today, and the AI has no one to ask.`,
+  (the) => `Plenty of ${the} is out there to copy, and many people would believe a fake.`,
 ];
+
+// The phone's own share menu; where there is none, copy; where copying is refused (some in-app browsers), show the text.
+async function share(text, button) {
+  if (navigator.share) {
+    try { await navigator.share({ text }); return; } catch (e) { if (e.name === "AbortError") return; }
+  }
+  try { await navigator.clipboard.writeText(text); button.textContent = "Copied"; }
+  catch { button.replaceWith(el("p", { class: "qz-share" }, text)); }
+}
 
 function el(tag, props = {}, ...kids) {
   const n = document.createElement(tag);
@@ -138,14 +150,18 @@ function start(stage) {
     const fine = el("p", { class: "meta tg-fine" }, "Your answers stayed on this page. Nothing was sent or saved.");
     let head = [];
     if (!cat.ask) {
-      const lv = level(points(cat, picks));
-      const [name, why] = RESULT[lv];
+      const n = score(cat, picks);
       const yes = ASK(cat)[2].choices[picks[2]][0] === "Yes";
-      const meter = el("div", { class: "qz-meter", role: "img", "aria-label": `Exposure: ${name.toLowerCase()}` });
-      for (let i = 0; i < 3; i++) meter.append(el("span", { class: i <= lv ? "on" : "" }));
-      head = [el("p", { class: "label" }, "Your result"), meter,
-        el("h2", { class: "qz-q", tabindex: "-1" }, `Your exposure: ${name}`), el("p", { class: "lede" }, why(cat.the)),
+      const meter = el("div", { class: "qz-meter", role: "img", "aria-label": `ToG Score ${n} of 8` });
+      for (let i = 1; i <= 8; i++) meter.append(el("span", { class: i <= n ? "on" : "" }));
+      head = [el("p", { class: "label" }, "Your result"), el("h2", { class: "qz-q", tabindex: "-1" }, `ToG Score: ${n}/8`), meter,
+        el("p", { class: "meta" }, "1 is hard to fake, 8 is easy."), el("p", { class: "lede" }, RESULT[band(n)](cat.the)),
         ...(yes ? [el("p", {}, "You said you have seen a fake. A ToG does not remove fakes that already exist.")] : [])];
+      if (canShare(cat)) {
+        const b = el("button", { class: "btn", type: "button" }, "Share my score");
+        b.addEventListener("click", () => share(shareText(n), b));
+        head.push(el("div", { class: "tg-actions" }, b));
+      }
     } else head = [el("p", { class: "label" }, "Your result"), el("h2", { class: "qz-q", tabindex: "-1" }, "Ask first, with no account")];
     stage.replaceChildren(...head,
       el("h3", {}, cat.ask ? "What asking looks like" : "What a ToG does"),
