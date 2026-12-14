@@ -862,7 +862,7 @@ that sells nothing is still a complete registry. Two layers, one picture:
   means "connect your licence", never a refusal. A registry's own connect procedure (extension
   `licensee`) does the same with an id the registry gives you.
 - **Buying for your product or your users.** Each registry publishes its commerce page and
-  terms itself; PRE-GEN names none. The first registry: `https://prampta.com`.
+  terms itself; PRE-GEN names none. The registries: `https://www.pregen.org/registries`.
 - **Being vetted.** A registry that has not vetted you answers only about published
   subjects (their refusals included) and your own connected customers (`PG_PROVIDER_NOT_ACCEPTED`, step 4). Vetting is
   each registry's own published procedure, and is not needed to honour a licence your customer
