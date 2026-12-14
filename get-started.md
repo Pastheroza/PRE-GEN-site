@@ -67,8 +67,8 @@ it at `https://<your domain>/.well-known/pregen-party.json`. Your provider id is
 `"providers": "registered"` in its document still issues its own credential; a registry that
 says `"open"` answers you with no credential. Until it vets you under its published procedure, it
 answers only about subjects it publishes (their refusals included) and licences a person
-connected to your app (`bind`). Everything else is `deny` `PG_PROVIDER_NOT_ACCEPTED` (provider-identity P-5a). Today one registry is in production: PRAMPTA
-(`https://api2.prampta.com`). It accepts apps by their domain and answers an app it has not vetted only about published subjects (refusals included) and about licences connected with `bind`; anything else, a floor refusal of a private subject included, gets the answer of an unknown code. The complete
+connected to your app (`bind`). Everything else is `deny` `PG_PROVIDER_NOT_ACCEPTED` (provider-identity P-5a). Today one registry is in production (its address is in
+`https://www.pregen.org/registries.json`). It accepts apps by their domain and answers an app it has not vetted only about published subjects (refusals included) and about licences connected with `bind`; anything else, a floor refusal of a private subject included, gets the answer of an unknown code. The complete
 guide, with tested examples: `https://www.pregen.org/docs/provider.md`.
 
 ### A2. Install a verification library
@@ -321,7 +321,7 @@ Every message is `{type, body, signatures}`.
 | Message id | SHA-256 hex of `"PREGEN-V5-ID" \|\| 0x00 \|\| type \|\| 0x00 \|\| canonical(body)`; signatures are not part of it |
 | Unknown members | Rejected unless the profile or an extension the registry declares defines them; `ext` holds registry extensions, `critical` lists those a receiver must understand |
 
-PRAMPTA's answers (from 0.434.0) may carry `ext.prampta.next`: a hint for the person's next step (`kind`, `label`, `message`, optional `url`). It is signed with the answer and never in `critical`, so a client may ignore it.
+A registry's answers may carry, under its own `ext` name, a hint for the person's next step (`kind`, `label`, `message`, optional `url`). It is signed with the answer and never in `critical`, so a client may ignore it.
 
 The libraries export `canonicalJson` / `canonical_json` and `messageId` / `message_id`.
 JSON Schemas: `https://github.com/Pastheroza/PRE-GEN-site/tree/main/spec/schemas`.

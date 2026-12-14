@@ -45,14 +45,14 @@ ToG-RS: 1 adds Function, Service; 2 adds no authority, Services, any business mo
 
 ## Level mapping
 
-| Level | PRAMPTA | Generator reference (`may_sign`) |
+| Level | Registry | Generator reference (`may_sign`) |
 |---|---|---|
 | none (no code proved) | `claimed` (pending, permits nothing) | pending |
 | 1 | `channel` | `channel-official` |
 | 2 | `verified` | `verified` |
 | 3 | not issued | not issued |
 
-PRAMPTA's `YES_LEVELS = ("channel", "verified")` is exactly the 1.1 default: a yes opens from Level 1. The generator reference `may_sign` (channel-official or verified) already agrees for a Person.
+The registry's `YES_LEVELS = ("channel", "verified")` is exactly the 1.1 default: a yes opens from Level 1. The generator reference `may_sign` (channel-official or verified) already agrees for a Person.
 
 ## Cases, and the clause that handles each
 
@@ -82,10 +82,10 @@ Accepted risk: Level 1 proves control of an account, not identity. An impostor w
 - `spec/profiles/` holds only `likeness-1.md`; the three current profiles have no published file.
 - `spec/extensions/lookup.md`: "Only `verified` may open a use" contradicts Level 1. It is the reason the RS pins no hash for it.
 - `llms.txt` line 11 and `spec/TOG-MAPPING.md` name `likeness/1`.
-- The create flow (`tog.js`), `packages/verify-js/tog.js`, `spec/test-vectors/tog-generator.json` and `spec/tools/tog_generator_vectors.py` still cite ToG-L 1.0 on purpose: changing the pinned hash changes the vectors. They move together with PRAMPTA.
+- The create flow (`tog.js`), `packages/verify-js/tog.js`, `spec/test-vectors/tog-generator.json` and `spec/tools/tog_generator_vectors.py` still cite ToG-L 1.0 on purpose: changing the pinned hash changes the vectors. They move together with the registry.
 - Downloads example PDFs (six) are 1.0 examples. "Someone the holder appoints" in the frame-deal example is the 1.0 Authorised Person.
 
-## PRAMPTA must change to cite 1.1 (not done)
+## A registry must change to cite 1.1 (not done)
 
 1. `backend/app/core/pg_terms.py`: `LEGAL2` sha256 `b010104acec8f3b63eea04580ba378159066282334dc8db54d6318fdf998b6ef`, url `https://www.pregen.org/tog/1.1`; `LEGAL2_LABEL = "ToG-L 1.1"`; `LEGAL_LABELS` keeps every 1.0 hash labelled "ToG-L 1.0" and adds the 1.1 hash; `TEMPLATE2 id = "ToG-L-1.1"`; update the header comment.
 2. `frontend/public/pregen/ToG-L-1.1.txt`: byte-identical copy; `tests/test_pg_terms.py` pins (hash, length 1.1, label).
@@ -93,5 +93,5 @@ Accepted risk: Level 1 proves control of an account, not identity. An impostor w
 4. Relicense flow (`publish_tog(relicense=True)`, `/tog/relicense`): works unchanged: it re-signs the same rules when the cited sha differs from `LEGAL2`; same rules open nothing, so no second factor. Offer it to every Statement that cites 1.0.
 5. Answers (`lookup`) must state the Level (`channel` or `verified`) per Licence 8(j); they already carry `level`. A per-purpose Level needs a profile change (likeness/3) or a Condition; until then the default is Level 1.
 6. `authz.py` and Authorised Person tables become Delegations: scopes prepare, approve, class permission, sign Deals; an end date; Level of the Delegation; revocation logged; a Delegation ends on a Move.
-7. PRAMPTA's Listing and Published Policy state its Functions (Stop, Level 1 and 2, Deal) and map `claimed`, `channel`, `verified`.
+7. The registry's Listing and Published Policy state its Functions (Stop, Level 1 and 2, Deal) and map `claimed`, `channel`, `verified`.
 8. `terms.py` (`_TOG_*`, "Section 8(e)/(f)/(g)") and `pg_commerce.py` ("Section 10(a)") cite 1.0 section numbers; numbering is unchanged in 1.1, so only the text "ToG-L 1.0" changes.

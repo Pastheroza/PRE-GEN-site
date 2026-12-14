@@ -490,7 +490,7 @@ pregen.check_proof(bundle, directory, output_sha256=output_hash)   # raises if a
 
 Store it with the file: alongside it as JSON, or in the file's C2PA manifest as an assertion
 labelled `org.pregen.proof`. **An output made without a valid `allow` is never presented as
-permitted.** Keep your own copy. PRAMPTA does not serve the proof extension yet (`GET /v2/proofs/{id}` is 404). A proof
+permitted.** Keep your own copy. The registry in production does not serve the proof extension yet (`GET /v2/proofs/{id}` is 404). A proof
 reaches a platform in the file's manifest or from you.
 
 **Checking someone's proof** (a platform, a distributor, an auditor; if that is all you do, you
@@ -781,8 +781,8 @@ the party document served on it.
 4. You keep every signed report and acknowledgement, and attach the proof to the exact file you
    deliver. Its `output_hash` is of those bytes: a re-encoded or cropped copy does not match it.
 5. You sign with a production identity: your own domain serving the party document, and a key
-   in your secret store. The sandbox key and test id are throwaway. A real registry, such as
-   PRAMPTA, reads your document from your domain and answers that key only.
+   in your secret store. The sandbox key and test id are throwaway. A real
+   registry reads your document from your domain and answers that key only.
 
 ## Accepting a person's terms
 
@@ -1390,7 +1390,7 @@ hold this registry's grant),
 "Accepting a person's terms"), and
 the fixed protections no grant overrides: `PG_SUBJECT_OPTED_OUT`, `PG_SUBJECT_UNAVAILABLE`,
 `PG_PROHIBITED_USE`, `PG_IMMUTABLE_DENIAL`, `PG_PERSONAL_SIGNATURE_REQUIRED`. A registry may add
-its own reasons (PRAMPTA also sends `PG_SUBJECT_DISPUTED`, a dispute open at that registry only,
+its own reasons (the registry in production also sends `PG_SUBJECT_DISPUTED`, a dispute open at that registry only,
 `PG_PROVIDER_VETOED` and `PG_REFUSED`): all are refusals. Treat any reason you do not know as a refusal.
 
 ## The credential path (a registry that says `"providers": "registered"`)
@@ -1410,7 +1410,7 @@ with these differences:
    your current key), signed with your key: `pregen.sign_envelope("pg.keyset.v1", {...}, KEY)`.
    HTTP 200 `{"keyset": …}`; the same keyset again returns the same. A different first keyset
    is refused with 409 (`PG_KEYSET_CONFLICT` at the reference registry, `PG_KEY_EXISTS` at
-   PRAMPTA): to change your key, send a `rotation`
+   the registry in production): to change your key, send a `rotation`
    (`https://www.pregen.org/spec/extensions/provider-keys.md`).
 4. Reads a registry offers (`GET /v2/grants…`, `/v2/statement`) take the same two headers. A
    provider known by its domain instead sends `PG-Access: ` +

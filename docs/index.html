@@ -41,7 +41,7 @@
 <li><strong>A signed answer.</strong> <code>allow</code>, <code>deny</code>, <code>review</code> or <code>not_blocked</code>, signed by the registry, bound to the exact request, valid for at most 900 seconds. <strong>Only <code>allow</code> permits.</strong></li>
 <li><strong>Generate only on a valid allow, and keep it.</strong> Every person in the job needs a valid <code>allow</code>. The kept answers are the service's proof.</li>
 </ol>
-<p class="note">Tested on 6 November 2026: a test AI app of PRAMPTA's own asked PRAMPTA, got an allow, generated, and reported the output with a signed acknowledgement in return. No outside AI provider has used it yet.</p>
+<p class="note">Tested on 6 November 2026: a test AI app belonging to the registry in production asked that registry, got an allow, generated, and reported the output with a signed acknowledgement in return. No outside AI provider has used it yet.</p>
 
 <h2 id="messages">Messages</h2>
 <pre><code>envelope       = { type, body, signatures }      body.signers = [{ role, key_id }, …]
@@ -87,7 +87,7 @@ canonical      = UTF-8, keys in code-point order, no whitespace, integers only, 
 <p>An AI service chooses which registries it connects and whom it offers; a registry chooses which services it serves. Every answer means the same thing in every registry: a registry may refuse more than the core requires, never permit more, and decides whether it gives an answer, never what the answer means. The standard is owned by no company; its author's commitment to hand it to an independent organization is in the paper, §15, and in <a href="https://github.com/Pastheroza/PRE-GEN-site/blob/main/spec/PRE-GEN-SPEC.md">PRE-GEN-SPEC.md</a> §7.</p>
 
 <h2 id="the-earlier-interface-v1">The earlier interface (v1)</h2>
-<p><code>pg.decision.v1</code>, <code>POST /v1/verify/</code>, licences <code>pg.license.v2</code> and receipts stay valid and verifiable for everything issued under them, and get no new features. Their text, and the foundations the core builds on, are in <a href="https://github.com/Pastheroza/PRE-GEN-site/blob/main/spec/PRE-GEN-SPEC.md">PRE-GEN-SPEC.md</a>; PRAMPTA's additions to the earlier interface (informative) are in <a href="https://github.com/Pastheroza/PRE-GEN-site/blob/main/spec/PRE-GEN-EXTENSIONS.md">PRE-GEN-EXTENSIONS.md</a>.</p>
+<p><code>pg.decision.v1</code>, <code>POST /v1/verify/</code>, licences <code>pg.license.v2</code> and receipts stay valid and verifiable for everything issued under them, and get no new features. Their text, and the foundations the core builds on, are in <a href="https://github.com/Pastheroza/PRE-GEN-site/blob/main/spec/PRE-GEN-SPEC.md">PRE-GEN-SPEC.md</a>; one registry's additions to the earlier interface (informative) are in <a href="https://github.com/Pastheroza/PRE-GEN-site/blob/main/spec/PRE-GEN-EXTENSIONS.md">PRE-GEN-EXTENSIONS.md</a>.</p>
 
 <h2 id="testing-an-implementation">Testing an implementation</h2>
 <p>JSON Schemas for every v5 message are in <a href="https://github.com/Pastheroza/PRE-GEN-site/tree/main/spec/schemas">spec/schemas</a>; byte vectors in <a href="/spec/test-vectors/messages.json">messages.json</a> and <a href="/spec/test-vectors/vectors.json">vectors.json</a>. The vectors use fixed public test keys — never use them in a deployment. An open reference registry and the verification libraries are described under <a href="/docs/implement">Build it</a>.</p>

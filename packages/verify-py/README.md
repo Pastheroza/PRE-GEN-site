@@ -84,7 +84,7 @@ Also exported: `check_provider_url`, `signing_input`, `public_key_hex`, `message
 
 ## ToG codes (`TOG-CODE.md`)
 
-Every code is written `TOG-`: a person `TOG-PRAM-900000037K`, a licence `TOG-LIC-…`, an output made under a
+Every code is written `TOG-`: a person `TOG-TEST-900000003N`, a licence `TOG-LIC-…`, an output made under a
 yes `TOG-PG-…` or `TOG-PG-LIC-…`, one approved after it was made `TOG-AG-…`. PG codes are retired and not compatible:
 a `PG-` string is not a code anywhere, never folded or converted, and an object whose signed bytes hold one gives no
 code.

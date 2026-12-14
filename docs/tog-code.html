@@ -40,7 +40,7 @@
 
     <h2 id="1-shapes">1 · Shapes</h2>
     <ul>
-      <li>A person<br><span class="mono codeline">TOG-PRAM-900000037K</span></li>
+      <li>A person<br><span class="mono codeline">TOG-TEST-900000003N</span></li>
       <li>A licence<br><span class="mono codeline">TOG-LIC-KAST-ZZZZ-FJ4Y-SM2N</span></li>
       <li>An output generated with the person's yes, under their own terms<br><span class="mono codeline">TOG-PG-PRAM-ZZZZ-K6X4-RZJB</span></li>
       <li>An output generated under a licence<br><span class="mono codeline">TOG-PG-LIC-NWRD-PRAM-ZZZZ-VGDY-WCWV</span></li>
@@ -74,14 +74,14 @@
     <p>The check character is the same algorithm as before: each body character's value times its position, counted from 1, summed, mod 37.</p>
 <pre><code>sum   = Σ value(body[i]) × (i + 1)
 check = "0123456789ABCDEFGHJKMNPQRSTVWXYZ*~$=!"[sum mod 37]</code></pre>
-    <p>Worked example, the person <span class="mono">TOG-PRAM-900000037K</span>. The body is the prefix and the number, without <span class="mono">TOG-</span> and dashes: <span class="mono">PRAM900000037</span>.</p>
-<pre><code>P 22×1 + R 24×2 + A 10×3 + M 20×4 + 9×5 + 3×12 + 7×13 = 352
-352 mod 37 = 19  →  K</code></pre>
+    <p>Worked example, the person <span class="mono">TOG-TEST-900000003N</span>. The body is the prefix and the number, without <span class="mono">TOG-</span> and dashes: <span class="mono">TEST900000003</span>.</p>
+<pre><code>T 26×1 + E 14×2 + S 25×3 + T 26×4 + 9×5 + 3×13 = 317
+317 mod 37 = 21  →  N</code></pre>
     <p>A new code always ends in a letter or a digit, never in <span class="mono">* ~ $ = !</span>: a registry skips any number whose check would be a symbol. The symbols stay valid only in old codes respelled from <span class="mono">PG-</span>.</p>
 
     <h3>What the check covers</h3>
     <ul>
-      <li><span class="mono codeline">TOG-PRAM-900000037K</span><br>body <span class="mono">PRAM900000037</span></li>
+      <li><span class="mono codeline">TOG-TEST-900000003N</span><br>body <span class="mono">TEST900000003</span></li>
       <li><span class="mono codeline">TOG-PG-PRAM-ZZZZ-K6X4-RZJB</span><br>body <span class="mono">401PRAM</span> + <span class="mono">ZZZZK6X4RZJ</span></li>
       <li><span class="mono codeline">TOG-PG-LIC-NWRD-PRAM-ZZZZ-VGDY-WCWV</span><br>body <span class="mono">442NWRDPRAM</span> + <span class="mono">ZZZZVGDYWCW</span></li>
     </ul>
@@ -125,7 +125,7 @@ check = "0123456789ABCDEFGHJKMNPQRSTVWXYZ*~$=!"[sum mod 37]</code></pre>
     <h2 id="6-one-code-one-string">6 · One code, one string</h2>
     <ul>
       <li>In a message a code has one form: ASCII, upper case, nothing around it. Verifiers and registries never trim, change case or fold look-alikes. A registry answers anything else with <span class="mono">PG_MALFORMED</span>, never with a signed answer.</li>
-      <li>Only where a person types, pastes or scans a code may software fold it, and then it shows the result as "Did you mean …?". <span class="mono">tog-pram-9OOOOOO37k</span> typed into a search box is <span class="mono">TOG-PRAM-900000037K</span>. When two readings are valid, neither is chosen.</li>
+      <li>Only where a person types, pastes or scans a code may software fold it, and then it shows the result as "Did you mean …?". <span class="mono">tog-test-9OOOOOOO3n</span> typed into a search box is <span class="mono">TOG-TEST-900000003N</span>. When two readings are valid, neither is chosen.</li>
       <li>A code whose check fails is reported as mistyped, apart from not found and from not a code: the three mean different things to whoever holds the code.</li>
     </ul>
 

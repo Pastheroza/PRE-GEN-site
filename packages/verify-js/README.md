@@ -85,7 +85,7 @@ Also exported: `checkProviderUrl`, `signingInput`, `publicKeyHex`, `messageId`, 
 
 ## Codes (`TOG-CODE.md`)
 
-Every code is written `TOG-`: persons `TOG-PRAM-900000037K`, licences and acts
+Every code is written `TOG-`: persons `TOG-TEST-900000003N`, licences and acts
 `TOG-<PG|PG-LIC|AG|AG-LIC|LIC>-<ISSUER>[-<HOME>]-XXXX-XXXX-XXXX`. PG codes are retired and not
 compatible: a `PG-` string is not a code anywhere, never folded or converted, and an object whose
 signed bytes hold one gives no code.
@@ -183,7 +183,7 @@ allow issued to this provider and licensee for the same `prompt_hash`; the ident
 again returns the first answer (`already_recorded`), a different one is `409 receipt_conflict`;
 `receipt_hash` binds each answer to the bytes sent. Release answers as the sandbox does
 (`nothing_to_release`: the sandbox licences have no usage limit; `already_receipted` after a receipt).
-With `@prampta/sdk` 0.7.0 pass `baseUrl: sim.baseUrl`, `operatorPublicKeyHex:
+With a registry's SDK pass `baseUrl: sim.baseUrl`, `operatorPublicKeyHex:
 sim.operatorPublicKeyHex` and `pregenDirectory: sim.directory`. The simulator's
 keys are new on every run and its directory is signed by a throwaway steward,
 so nothing it signs is ever accepted by the real directory.
