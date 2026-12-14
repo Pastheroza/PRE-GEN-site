@@ -22,7 +22,9 @@ test("the score is 1 plus the ticks, so it runs from 1 to 8 in every category", 
 });
 
 test("Share passes on the score and the quiz address only, and is not offered for a child", () => {
-  assert.equal(shareText(4), "My ToG Score is 4/8: how likely AI is to fake me or copy my work.\nYou can check yours in a minute: https://www.pregen.org/quiz");
+  assert.equal(shareText(4), "My ToG Score is 4/8: an AI fake or copy could happen.\nYou can check yours in a minute: https://www.pregen.org/quiz");
+  assert.match(shareText(1), /1\/8: an AI fake or copy is less likely\./);
+  assert.match(shareText(8), /8\/8: an AI fake or copy is likely\./);
   assert.deepEqual(CATS.filter((c) => !canShare(c)).map((c) => c.id), ["child", "provider"]);
 });
 
