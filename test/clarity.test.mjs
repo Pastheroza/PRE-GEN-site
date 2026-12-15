@@ -1,4 +1,5 @@
-// Microsoft Clarity runs on the public pages only (legal.html#privacy). Run: node --test test/clarity.test.mjs
+// Microsoft Clarity loads only after "Accept", on the public pages of pregen.org (legal.html#privacy).
+// Run: node --test test/clarity.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -8,44 +9,89 @@ import { fileURLToPath } from "node:url";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SITE = readFileSync(ROOT + "site.js", "utf8");
 
-// site.js on a page at `host` + `path`; returns the script addresses it inserted.
-function run(host, path, nav = {}) {
-  const added = [];
-  const el = () => ({ classList: { toggle() {}, add() {}, remove() {} }, addEventListener() {}, setAttribute() {}, style: {} });
-  const first = { parentNode: { insertBefore: (n) => added.push(n.src) } };
-  const document = {
-    documentElement: el(), addEventListener() {}, querySelector: () => null, querySelectorAll: () => [], getElementById: () => null,
-    getElementsByTagName: () => [first], createElement: () => ({}),
+// Runs site.js on a page at `host` + `path` with a saved choice `saved`. Returns what it did.
+function run(host, path, { saved = null, nav = {} } = {}) {
+  const out = { tags: [], banner: null, store: saved === null ? {} : { "pg-analytics": saved }, consents: [], buttons: {} };
+  const made = [];
+  const el = (tag) => {
+    const n = { tag, kids: [], on: {}, classList: { toggle() {}, add() {}, remove() {} }, style: {},
+      setAttribute() {}, addEventListener(t, f) { n.on[t] = f; }, appendChild(k) { n.kids.push(k); return k; }, remove() { n.removed = true; } };
+    made.push(n);
+    return n;
   };
-  vm.runInNewContext(SITE, { document, location: { hostname: host, pathname: path }, navigator: nav, window: {}, setTimeout() {}, fetch() {} });
-  return added;
+  const first = { parentNode: { insertBefore: (n) => out.tags.push(n.src) } };
+  const body = { appendChild(n) { out.banner = n; return n; } };
+  const document = {
+    documentElement: el("html"), body, addEventListener() {}, querySelector: () => null, querySelectorAll: () => [], getElementById: () => null,
+    getElementsByTagName: () => [first], createElement: el,
+  };
+  const window = {};
+  const localStorage = { getItem: (k) => out.store[k] ?? null, setItem: (k, v) => { out.store[k] = v; }, removeItem: (k) => { delete out.store[k]; } };
+  vm.runInNewContext(SITE, { document, window, location: { hostname: host, pathname: path }, navigator: nav, localStorage, setTimeout() {}, fetch() {} });
+  if (window.clarity) window.clarity.q?.forEach((a) => out.consents.push(a[1].analytics_Storage));
+  for (const b of made.filter((n) => n.tag === "button")) out.buttons[b.textContent] = () => {
+    b.on.click();
+    if (window.clarity?.q) out.consents = [...window.clarity.q].map((a) => a[1].analytics_Storage);
+  };
+  out.window = window;
+  return out;
 }
+const HOST = "www.pregen.org", TAG = "https://www.clarity.ms/tag/ztkizx3q2w";
 
-test("loads on the public pages of pregen.org", () => {
-  for (const p of ["/homepage", "/", "/docs/sdk", "/tog/1.0", "/legal"])
-    assert.deepEqual(run("www.pregen.org", p), ["https://www.clarity.ms/tag/ztkizx3q2w"], p);
+test("first visit: the banner asks, nothing loads", () => {
+  const r = run(HOST, "/homepage");
+  assert.ok(r.banner); assert.deepEqual(r.tags, []); assert.deepEqual(Object.keys(r.buttons).sort(), ["Accept", "Decline"]);
 });
 
-test("not on a preview or a local copy", () => {
-  for (const h of ["localhost", "127.0.0.1", "pregen-abc.vercel.app"]) assert.deepEqual(run(h, "/homepage"), [], h);
+test("Accept saves the choice and loads Clarity with analytics granted, ads denied", () => {
+  const r = run(HOST, "/homepage");
+  r.buttons.Accept();
+  assert.equal(r.store["pg-analytics"], "yes"); assert.equal(r.banner.removed, true);
+  assert.deepEqual(r.tags, [TAG]); assert.deepEqual(r.consents, ["granted"]);
 });
 
-test("not where a person's answers or files are handled", () => {
-  for (const p of ["/quiz", "/quiz.html", "/check-file", "/demo/callback", "/tog/create", "/tog/document"])
-    assert.deepEqual(run("www.pregen.org", p), [], p);
+test("Decline saves the choice and loads nothing", () => {
+  const r = run(HOST, "/homepage");
+  r.buttons.Decline();
+  assert.equal(r.store["pg-analytics"], "no"); assert.equal(r.banner.removed, true); assert.deepEqual(r.tags, []);
 });
 
-test("not when the browser sends Global Privacy Control or Do Not Track", () => {
-  assert.deepEqual(run("www.pregen.org", "/homepage", { globalPrivacyControl: true }), []);
-  assert.deepEqual(run("www.pregen.org", "/homepage", { doNotTrack: "1" }), []);
+test("a saved yes loads Clarity without asking; a saved no neither asks nor loads", () => {
+  const yes = run(HOST, "/docs/sdk", { saved: "yes" });
+  assert.deepEqual(yes.tags, [TAG]); assert.equal(yes.banner, null);
+  const no = run(HOST, "/docs/sdk", { saved: "no" });
+  assert.deepEqual(no.tags, []); assert.equal(no.banner, null);
 });
 
-test("the page CSP lets Clarity in, the file check and the PDFs keep theirs; the privacy text names it", () => {
+test("not where a person's answers or files are handled: no banner, no Clarity, even after a yes", () => {
+  for (const p of ["/quiz", "/quiz.html", "/check-file", "/demo/callback", "/tog/create", "/tog/document"]) {
+    const r = run(HOST, p, { saved: "yes" });
+    assert.deepEqual(r.tags, [], p); assert.equal(r.banner, null, p);
+  }
+});
+
+test("Global Privacy Control or Do Not Track: no banner, no Clarity, even after a yes", () => {
+  for (const nav of [{ globalPrivacyControl: true }, { doNotTrack: "1" }]) {
+    const r = run(HOST, "/homepage", { saved: "yes", nav });
+    assert.deepEqual(r.tags, []); assert.equal(r.banner, null);
+  }
+});
+
+test("a preview or a local copy shows the banner but never loads Clarity", () => {
+  for (const h of ["localhost", "127.0.0.1", "pregen-abc.vercel.app"]) {
+    const r = run(h, "/homepage", { saved: "yes" }); assert.deepEqual(r.tags, [], h);
+    const a = run(h, "/homepage"); a.buttons.Accept(); assert.deepEqual(a.tags, [], h);
+  }
+});
+
+test("the page CSP lets Clarity in, the file check and the PDFs keep theirs; the privacy text and the button exist", () => {
   const rules = JSON.parse(readFileSync(ROOT + "vercel.json", "utf8")).headers;
   const csp = (src) => rules.find((r) => r.source === src).headers.find((h) => h.key === "Content-Security-Policy").value;
   assert.match(csp("/(.*)"), /script-src 'self' https:\/\/www\.clarity\.ms https:\/\/scripts\.clarity\.ms;/);
   assert.match(csp("/(.*)"), /connect-src 'self' https:\/\/\*\.clarity\.ms https:\/\/c\.bing\.com;/);
   assert.doesNotMatch(csp("/check-file"), /clarity/);
   assert.doesNotMatch(csp("/spec/:file*.pdf"), /clarity/);
-  assert.match(readFileSync(ROOT + "legal.html", "utf8"), /Microsoft Clarity/);
+  const legal = readFileSync(ROOT + "legal.html", "utf8");
+  assert.match(legal, /If you accept in the banner, most pages load Microsoft Clarity/);
+  assert.match(legal, /data-cookie-choice/);
 });

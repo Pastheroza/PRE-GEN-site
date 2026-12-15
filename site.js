@@ -198,16 +198,47 @@ document.querySelectorAll(".ask-copy").forEach(function (b) {
   document.addEventListener("click", function (e) { if (!box.hidden && !e.target.closest(".site-search")) show(false); });
 })();
 
-// Microsoft Clarity (analytics, legal.html#privacy). Production only. Not on pages that handle a person's answers or files
-// (the quiz, the ToG pages that read the registry's return, the file check, the demo callback), and not when the browser
-// sends Global Privacy Control or Do Not Track.
+// Analytics (legal.html#privacy): Microsoft Clarity, only after "Accept" in the banner below. Never on pages that handle a
+// person's answers or files (the quiz, the ToG pages that read the registry's return, the file check, the demo callback),
+// never when the browser sends Global Privacy Control or Do Not Track, and never off pregen.org (previews show the banner only).
 (function () {
-  if (!/^(www\.)?pregen\.org$/.test(location.hostname)) return;
   if (/^\/(quiz|check-file|demo\/|tog\/(create|document))/.test(location.pathname)) return;
   if (navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
-  (function (c, l, a, r, i, t, y) {
-    c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
-    t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
-    y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-  })(window, document, "clarity", "script", "ztkizx3q2w");
+  var KEY = "pg-analytics", LIVE = /^(www\.)?pregen\.org$/.test(location.hostname), box;
+  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function put(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  function consent(on) {
+    if (window.clarity) window.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: on ? "granted" : "denied" });
+  }
+  function load() {
+    if (!LIVE || window.clarity) return consent(true);
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, "clarity", "script", "ztkizx3q2w");
+    consent(true);
+  }
+  function answer(yes) { put(yes ? "yes" : "no"); if (box) box.remove(); box = null; if (yes) load(); else consent(false); }
+  function ask() {
+    if (box) return;
+    box = document.createElement("div");
+    box.className = "cookie"; box.setAttribute("role", "region"); box.setAttribute("aria-label", "Cookie choice");
+    var p = document.createElement("p");
+    p.textContent = "pregen.org would like to use Microsoft Clarity analytics to see how pages are used. It sets cookies only if you accept. ";
+    var a = document.createElement("a"); a.href = "/legal#privacy"; a.textContent = "Privacy"; p.appendChild(a);
+    var no = document.createElement("button"), yes = document.createElement("button");
+    no.type = yes.type = "button"; no.className = yes.className = "btn";
+    no.textContent = "Decline"; yes.textContent = "Accept";
+    no.addEventListener("click", function () { answer(false); });
+    yes.addEventListener("click", function () { answer(true); });
+    box.appendChild(p); box.appendChild(no); box.appendChild(yes);
+    document.body.appendChild(box);
+  }
+  // legal.html: a button lets the person take the choice back.
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest("[data-cookie-choice]")) { try { localStorage.removeItem(KEY); } catch (x) {} consent(false); ask(); }
+  });
+  var saved = get();
+  if (saved === "yes") load(); else if (saved !== "no") ask();
 })();

@@ -615,3 +615,9 @@ ul.h-why { list-style: none; display: grid; grid-template-columns: repeat(3, min
   .top, .menu-btn, .copy, .copy-value, .skip { display: none; }
   .home .lic-hero { box-shadow: none; background: none; }
 }
+
+/* Cookie choice (site.js): a bar at the foot of the page until the person answers. Decline and Accept look the same. */
+.cookie { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px var(--gutter); background: var(--bg); color: var(--fg); border-top: 1px solid var(--rule); font-size: var(--t-small); line-height: 1.5; }
+.cookie p { flex: 1 1 320px; margin: 0; }
+.cookie .btn { flex: 0 0 auto; min-width: 104px; }
+@media (max-width: 520px) { .cookie .btn { flex: 1 1 0; } }
