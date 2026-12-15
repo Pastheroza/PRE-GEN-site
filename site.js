@@ -197,3 +197,17 @@ document.querySelectorAll(".ask-copy").forEach(function (b) {
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) { show(false); btn.focus(); } });
   document.addEventListener("click", function (e) { if (!box.hidden && !e.target.closest(".site-search")) show(false); });
 })();
+
+// Microsoft Clarity (analytics, legal.html#privacy). Production only. Not on pages that handle a person's answers or files
+// (the quiz, the ToG pages that read the registry's return, the file check, the demo callback), and not when the browser
+// sends Global Privacy Control or Do Not Track.
+(function () {
+  if (!/^(www\.)?pregen\.org$/.test(location.hostname)) return;
+  if (/^\/(quiz|check-file|demo\/|tog\/(create|document))/.test(location.pathname)) return;
+  if (navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
+  (function (c, l, a, r, i, t, y) {
+    c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+    t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+    y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+  })(window, document, "clarity", "script", "ztkizx3q2w");
+})();

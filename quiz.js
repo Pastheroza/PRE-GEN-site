@@ -1,6 +1,6 @@
 // /quiz: what do you want to protect, seven questions, a score from 1 to 8 for how likely a fake or a copy is, what to do next.
-// Everything stays in this page: no storage, no network call, no cookie, no counter (legal.html: "no accounts, analytics, tracking
-// or advertising ... stores nothing in your browser"; test/quiz.test.mjs checks it). The answers are held in a variable until the page is closed.
+// Everything stays in this page: no storage, no network call, no cookie, no counter (legal.html: Clarity does not load here; site.js skips this page and
+// test/clarity.test.mjs checks it; test/quiz.test.mjs checks the rest). The answers are held in a variable until the page is closed.
 const CREATE = "/tog/create";                                // every registry in the signed list, on equal terms: the quiz names none
 const REGISTRIES = "/registries";
 const ORGS = "/organizations";
