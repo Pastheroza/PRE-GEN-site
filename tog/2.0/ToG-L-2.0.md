@@ -160,3 +160,9 @@ A lower layer never opens what a higher layer closes, and never takes away what 
 | **Yes, within limits** | ToG-L 2.0: yes, within limits. My voice, in mods of this game only: *link to my terms* |
 
 END OF TERMS AND CONDITIONS
+
+## How to use this licence
+
+1. Choose your line from the examples above and add the link pregen.org/tog/2.0. "Ask" needs your contact.
+2. Place the line where people find your thing. **Picture, video, music, text:** on its page or in the credits. **Game, app, program:** on its store page, in its credits, and in a LICENSE file with the code. **Physical product:** on the label or the packaging. **Face or voice:** in the profile where it is seen. **Everything of yours:** in the footer of your site.
+3. Set limits only on a separate page, "My terms", linked from the line. Do not change this text.
