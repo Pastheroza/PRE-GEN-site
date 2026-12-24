@@ -1,4 +1,4 @@
-// Microsoft Clarity loads only after "Accept", on the public pages of pregen.org (legal.html#privacy).
+// Microsoft Clarity loads only after "Acknowledge" ("Accept" in Europe, next to "Decline"), on the public pages of pregen.org (legal.html#privacy).
 // Run: node --test test/clarity.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -10,7 +10,7 @@ const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SITE = readFileSync(ROOT + "site.js", "utf8");
 
 // Runs site.js on a page at `host` + `path` with a saved choice `saved`. Returns what it did.
-function run(host, path, { saved = null, nav = {} } = {}) {
+function run(host, path, { saved = null, nav = {}, zone = "Europe/Paris" } = {}) {
   const out = { tags: [], banner: null, store: saved === null ? {} : { "pg-analytics": saved }, consents: [], buttons: {} };
   const made = [];
   const el = (tag) => {
@@ -27,7 +27,7 @@ function run(host, path, { saved = null, nav = {} } = {}) {
   };
   const window = {};
   const localStorage = { getItem: (k) => out.store[k] ?? null, setItem: (k, v) => { out.store[k] = v; }, removeItem: (k) => { delete out.store[k]; } };
-  vm.runInNewContext(SITE, { document, window, location: { hostname: host, pathname: path }, navigator: nav, localStorage, setTimeout() {}, fetch() {} });
+  vm.runInNewContext(SITE, { document, window, location: { hostname: host, pathname: path }, navigator: nav, localStorage, setTimeout() {}, fetch() {}, Intl: { DateTimeFormat: () => ({ resolvedOptions: () => ({ timeZone: zone }) }) } });
   if (window.clarity) window.clarity.q?.forEach((a) => out.consents.push(a[1].analytics_Storage));
   for (const b of made.filter((n) => n.tag === "button")) out.buttons[b.textContent] = () => {
     b.on.click();
@@ -48,6 +48,17 @@ test("Accept saves the choice and loads Clarity with analytics granted, ads deni
   r.buttons.Accept();
   assert.equal(r.store["pg-analytics"], "yes"); assert.equal(r.banner.removed, true);
   assert.deepEqual(r.tags, [TAG]); assert.deepEqual(r.consents, ["granted"]);
+});
+
+test("outside Europe there is one button, and nothing loads before it is pressed; an unknown zone gets both", () => {
+  for (const zone of ["America/Los_Angeles", "Asia/Tokyo"]) {
+    const r = run(HOST, "/homepage", { zone });
+    assert.deepEqual(Object.keys(r.buttons), ["Acknowledge"]); assert.deepEqual(r.tags, []);
+    r.buttons.Acknowledge(); assert.equal(r.store["pg-analytics"], "yes"); assert.deepEqual(r.tags, [TAG]);
+  }
+  for (const zone of ["Atlantic/Canary", "Asia/Nicosia", "UTC", ""]) {
+    assert.deepEqual(Object.keys(run(HOST, "/homepage", { zone }).buttons).sort(), ["Accept", "Decline"], zone);
+  }
 });
 
 test("Decline saves the choice and loads nothing", () => {
@@ -92,6 +103,6 @@ test("the page CSP lets Clarity in, the file check and the PDFs keep theirs; the
   assert.doesNotMatch(csp("/check-file"), /clarity/);
   assert.doesNotMatch(csp("/spec/:file*.pdf"), /clarity/);
   const legal = readFileSync(ROOT + "legal.html", "utf8");
-  assert.match(legal, /If you accept in the banner, most pages load Microsoft Clarity/);
+  assert.match(legal, /If you press Acknowledge in the banner \(Accept in Europe\), most pages load Microsoft Clarity/);
   assert.match(legal, /data-cookie-choice/);
 });

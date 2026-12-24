@@ -198,13 +198,19 @@ document.querySelectorAll(".ask-copy").forEach(function (b) {
   document.addEventListener("click", function (e) { if (!box.hidden && !e.target.closest(".site-search")) show(false); });
 })();
 
-// Analytics (legal.html#privacy): Microsoft Clarity, only after "Accept" in the banner below. Never on pages that handle a
+// Analytics (legal.html#privacy): Microsoft Clarity, only after "Acknowledge" ("Accept" in Europe) in the banner below. Never on pages that handle a
 // person's answers or files (the quiz, the ToG pages that read the registry's return, the file check, the demo callback),
 // never when the browser sends Global Privacy Control or Do Not Track, and never off pregen.org (previews show the banner only).
 (function () {
   if (/^\/(quiz|check-file|demo\/|tog\/(create|document))/.test(location.pathname)) return;
   if (navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
   var KEY = "pg-analytics", LIVE = /^(www\.)?pregen\.org$/.test(location.hostname), box;
+  // One button, and in Europe also "Decline": consent there needs a refusal as easy as the yes.
+  // ponytail: the clock's time zone, not the address; an unknown zone counts as Europe.
+  function europe() {
+    try { var z = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
+    return !z || /^(Europe\/|Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe)|Asia\/(Nicosia|Famagusta)|UTC|Etc\/)/.test(z);
+  }
   function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function put(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
   function consent(on) {
@@ -226,15 +232,17 @@ document.querySelectorAll(".ask-copy").forEach(function (b) {
     box.className = "cookie"; box.setAttribute("role", "region"); box.setAttribute("aria-label", "Cookie choice");
     var p = document.createElement("p");
     // The service is named in the Privacy section the link opens.
-    p.textContent = "May we use cookies from an analytics partner to see how visitors use this site, including clicks and scrolling? Nothing loads unless you accept. ";
+    var eu = europe();
+    p.textContent = "We use cookies to see how people use this site, including clicks and scrolling" + (eu ? ", only if you accept. " : ". ");
     var a = document.createElement("a"); a.href = "/legal#privacy"; a.textContent = "Details"; p.appendChild(a);
     var row = document.createElement("div"); row.className = "cookie-row";
-    var no = document.createElement("button"), yes = document.createElement("button");
-    no.type = yes.type = "button"; no.className = yes.className = "btn";
-    no.textContent = "Decline"; yes.textContent = "Accept";
-    no.addEventListener("click", function () { answer(false); });
-    yes.addEventListener("click", function () { answer(true); });
-    row.appendChild(no); row.appendChild(yes); box.appendChild(p); box.appendChild(row);
+    function button(text, v) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = text;
+      b.addEventListener("click", function () { answer(v); }); row.appendChild(b);
+    }
+    if (eu) button("Decline", false);
+    button(eu ? "Accept" : "Acknowledge", true);
+    box.appendChild(p); box.appendChild(row);
     document.body.appendChild(box);
   }
   // legal.html: a button lets the person take the choice back.
