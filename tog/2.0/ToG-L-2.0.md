@@ -14,7 +14,7 @@ One line, with a link to this licence, stands next to what is mine. Examples of 
 
 Three layers apply, in this order:
 
-1. **The law** of every country concerned: where the person lives, where the maker is, where the AI service and the registry operate, and where the work is released.
+1. **The law** of each country, for what is done there.
 2. **The owner's answer:** this licence and "My terms".
 3. **The maker's answer.** When you make something new, you answer for it yourself, within what you were given. To whoever builds on it next, you answer as the owner.
 
@@ -132,7 +132,7 @@ A lower layer never opens what a higher layer closes, and never takes away what 
 
 9.2 My answer does not replace a permit, or the consent of anyone else, where the law requires it.
 
-9.3 Where the laws of several countries apply, follow the stricter one. For a person's likeness, the law of that person's country always counts.
+9.3 The law of each country applies to what is done there. If a work may not be released in one country, do not release it there. Elsewhere my answer still stands. For a person's likeness, the protection given by the law of that person's country always counts too.
 
 9.4 I give my thing as it is, and promise only that the answer is mine.
 
