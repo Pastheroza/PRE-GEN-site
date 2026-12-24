@@ -22,24 +22,6 @@
       if (root.classList.contains("menu-open") && !e.target.closest(".top")) setOpen(false);
     });
   }
-
-  // More (wide screens): a short list under the band. Escape, a click outside or focus leaving it closes it.
-  var more = document.querySelector(".nav-group-btn");
-  var list = document.getElementById("nav-more");
-  if (more && list) {
-    var show = function (open) {
-      list.classList.toggle("open", open);
-      more.setAttribute("aria-expanded", open ? "true" : "false");
-    };
-    more.addEventListener("click", function () { show(more.getAttribute("aria-expanded") !== "true"); });
-    document.addEventListener("click", function (e) { if (!e.target.closest(".nav-group")) show(false); });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && more.getAttribute("aria-expanded") === "true") { show(false); more.focus(); }
-    });
-    list.parentNode.addEventListener("focusout", function (e) {
-      if (!list.parentNode.contains(e.relatedTarget)) show(false);
-    });
-  }
 })();
 
 // Copy text to the clipboard; the button says whether it worked.
@@ -128,7 +110,7 @@ document.querySelectorAll(".ask-copy").forEach(function (b) {
   });
 });
 
-// Search: the pages listed on /map are fetched once, on first open, and searched here in the browser.
+// Search: the pages of /sitemap.xml are fetched once, on first open, and searched here in the browser.
 (function () {
   var btn = document.querySelector(".nav-search");
   var top = document.querySelector(".top");
@@ -145,9 +127,8 @@ document.querySelectorAll(".ask-copy").forEach(function (b) {
   function load() {
     if (pages) return pages;
     var parse = function (html) { return new DOMParser().parseFromString(html, "text/html"); };
-    pages = fetch("/map").then(function (r) { return r.text(); }).then(function (html) {
-      var urls = Array.prototype.map.call(parse(html).querySelectorAll("main a[href^='/']"), function (a) { return a.getAttribute("href"); })
-        .filter(function (u) { return !/\.\w+$/.test(u); });
+    pages = fetch("/sitemap.xml").then(function (r) { return r.text(); }).then(function (xml) {
+      var urls = (xml.match(/<loc>[^<]+/g) || []).map(function (u) { return new URL(u.slice(5)).pathname; });
       return Promise.all(urls.map(function (u) {
         return fetch(u).then(function (r) { return r.ok ? r.text() : ""; }).then(function (h) {
           var d = parse(h), m = d.querySelector("main");
@@ -199,10 +180,10 @@ document.querySelectorAll(".ask-copy").forEach(function (b) {
 })();
 
 // Analytics (legal.html#privacy): Microsoft Clarity, only after "Acknowledge" ("Accept" in Europe) in the banner below. Never on pages that handle a
-// person's answers or files (the quiz, the ToG pages that read the registry's return, the file check, the demo callback),
+// person's answers or files (the quiz, the line, the registration, the ToG statement, the file check, the demo callback),
 // never when the browser sends Global Privacy Control or Do Not Track, and never off pregen.org (previews show the banner only).
 (function () {
-  if (/^\/(quiz|check-file|demo\/|tog\/(create|document))/.test(location.pathname)) return;
+  if (/^\/(quiz|register|after-gen|demo\/|tog\/(create|document))/.test(location.pathname)) return;
   if (navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
   var KEY = "pg-analytics", LIVE = /^(www\.)?pregen\.org$/.test(location.hostname), box;
   // One button, and in Europe also "Decline": consent there needs a refusal as easy as the yes.

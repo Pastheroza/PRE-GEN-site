@@ -77,7 +77,8 @@ function show(summary, status, error, codes) {
   const block = el("section", undefined, "cf-record");
   block.append(el("p", status.state === "active" ? `Approved after generation: ${who}`
     : status.state === "unknown" ? `A record for ${who} was found, but whether it stands today could not be confirmed`
-    : `Approved after generation, no longer in force: ${who}`, "cf-verdict"));
+    : `This approval no longer stands today: ${who}`, "cf-verdict"));
+  if (status.state === "withdrawn" || status.state === "expired") block.append(el("p", "That alone does not decide whether copies already published must come down.", "cf-why"));
   block.append(el("p", error
     ? `The registry did not answer for its status (${error}). The person may have withdrawn it. Treat it as not confirmed until the registry answers.`
     : `${summary.approvedBy} The registry signed this record on ${when(summary.issued_at)}.`, "cf-why"));

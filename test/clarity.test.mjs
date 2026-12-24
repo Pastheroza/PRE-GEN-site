@@ -75,7 +75,7 @@ test("a saved yes loads Clarity without asking; a saved no neither asks nor load
 });
 
 test("not where a person's answers or files are handled: no banner, no Clarity, even after a yes", () => {
-  for (const p of ["/quiz", "/quiz.html", "/check-file", "/demo/callback", "/tog/create", "/tog/document"]) {
+  for (const p of ["/quiz", "/quiz.html", "/after-gen", "/register", "/demo/callback", "/tog/create", "/tog/document"]) {
     const r = run(HOST, p, { saved: "yes" });
     assert.deepEqual(r.tags, [], p); assert.equal(r.banner, null, p);
   }
@@ -100,7 +100,7 @@ test("the page CSP lets Clarity in, the file check and the PDFs keep theirs; the
   const csp = (src) => rules.find((r) => r.source === src).headers.find((h) => h.key === "Content-Security-Policy").value;
   assert.match(csp("/(.*)"), /script-src 'self' https:\/\/www\.clarity\.ms https:\/\/scripts\.clarity\.ms;/);
   assert.match(csp("/(.*)"), /connect-src 'self' https:\/\/\*\.clarity\.ms https:\/\/c\.bing\.com;/);
-  assert.doesNotMatch(csp("/check-file"), /clarity/);
+  assert.doesNotMatch(csp("/after-gen"), /clarity/);
   assert.doesNotMatch(csp("/spec/:file*.pdf"), /clarity/);
   const legal = readFileSync(ROOT + "legal.html", "utf8");
   assert.match(legal, /If you press Acknowledge in the banner \(Accept in Europe\), most pages load Microsoft Clarity/);

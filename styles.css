@@ -100,7 +100,6 @@ img, svg { max-width: 100%; }
 .top nav a { display: block; padding: 12px 0; border-bottom: 1px solid var(--soft); text-decoration: none; }
 .top nav a:hover { text-decoration: underline; }
 .top nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
-.nav-group-btn { display: none; }
 /* Search: a button in the menu; the box opens under the band. */
 .nav-search { display: none; }
 html.js .nav-search { display: flex; align-items: center; gap: 12px; padding: 14px 0; border: 0; border-bottom: 1px solid var(--soft); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
@@ -115,7 +114,6 @@ html.js .nav-search { display: flex; align-items: center; gap: 12px; padding: 14
 .site-search li a span { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); }
 .site-search li a:hover b { text-decoration: underline; }
 .site-search p { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
-.nav-group, .nav-group-list { display: contents; }
 
 /* Without JavaScript the button cannot open anything: the links stand in the band. */
 html:not(.js) .menu-btn { display: none; }
@@ -131,12 +129,12 @@ html:not(.js) .top nav a { padding: 0; border: 0; }
   .mark img { height: 30px; }
 }
 
-/* Wide screens: the menu in the band. The secondary pages sit under More. */
-@media (min-width: 1180px) {
+/* Wide screens: the menu in the band. */
+@media (min-width: 960px) {
   html .menu-btn { display: none; }
   html .menu { position: static; display: flex; width: auto; max-height: none; overflow: visible; padding: 0; background: none; box-shadow: none; }
   html .top nav { flex-direction: row; align-items: center; gap: 2px; font-size: 15px; }
-  html .top nav > a, .nav-group-btn { position: relative; display: flex; align-items: center; height: var(--band); padding: 0 7px; border: 0; white-space: nowrap; }
+  html .top nav > a { position: relative; display: flex; align-items: center; height: var(--band); padding: 0 7px; border: 0; white-space: nowrap; }
   html .top nav > a:hover { text-decoration: none; background: rgba(255, 255, 255, 0.12); }
   /* The current page: a white bar on the band's lower edge. */
   html .top nav > a[aria-current] { text-decoration: none; }
@@ -150,22 +148,6 @@ html:not(.js) .top nav a { padding: 0; border: 0; }
   html.js .nav-search { height: var(--band); padding: 0 7px; border: 0; }
   html.js .nav-search span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .nav-search:hover, .nav-search[aria-expanded="true"] { background: rgba(255, 255, 255, 0.12); }
-  .nav-group { display: block; position: relative; }
-  html.js .nav-group-btn { display: flex; gap: 8px; background: none; color: inherit; font: inherit; cursor: pointer; }
-  .nav-group-btn:hover, .nav-group-btn[aria-expanded="true"] { background: rgba(255, 255, 255, 0.12); }
-  .nav-group-btn::after { content: ""; width: 6px; height: 6px; margin-top: -3px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
-  .nav-group-btn[aria-expanded="true"]::after { margin-top: 3px; transform: rotate(-135deg); }
-  .nav-group-list {
-    --fg: #15171c; --soft: #d8dbe2;
-    position: absolute; top: 100%; right: 0; display: none; min-width: 220px; padding: 6px 0;
-    background: #fff; color: var(--fg); border: 1px solid var(--soft); border-top: 0; box-shadow: 0 12px 28px rgba(10, 20, 50, 0.12);
-  }
-  .nav-group-list.open { display: block; }
-  .top .nav-group-list a { padding: 10px 18px; border: 0; color: var(--fg); }
-  .top .nav-group-list a:hover { background: var(--wash); color: var(--link); text-decoration: none; }
-  .top .nav-group-list a[aria-current] { color: var(--link); }
-  .top .nav-group-list :focus-visible { outline-color: var(--blue); outline-offset: -2px; }
-  html:not(.js) .nav-group, html:not(.js) .nav-group-list { display: contents; }
 }
 
 /* ---------- Content ---------- */
@@ -610,6 +592,36 @@ ul.h-why { list-style: none; display: grid; grid-template-columns: repeat(3, min
 }
 
 /* Print: browsers drop the blue background, so print black on white. */
+/* ---------- ToG-L 2.0: the line ---------- */
+.home .lic-hero:not(:has(> :nth-child(2))) { grid-template-columns: minmax(0, 1fr); }
+.home .lic-hero-text { max-width: 900px; }
+.h-lines { margin: 0 0 20px; border-top: 1px solid var(--rule); }
+.h-lines > div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 4px 24px; padding: 20px 0; border-bottom: 1px solid var(--soft); }
+.h-lines dt { font: 400 26px/1.2 var(--serif); color: var(--blue); }
+.h-lines dt small { display: block; font: 14px/1.4 var(--sans); color: var(--muted); }
+.h-lines dd { margin: 0; font-size: 18px; line-height: 1.5; overflow-wrap: anywhere; }
+.h-lines .later dt, .h-lines .later dd { color: var(--muted); }
+.h-plain { max-width: 34em; margin: 12px 0 0; font-size: var(--t-lead); line-height: 1.5; }
+.h-role h3 a { color: inherit; text-decoration-thickness: 1px; }
+.h-role p strong { color: var(--fg); }
+
+.ln fieldset { min-width: 0; margin: 0 0 36px; padding: 0; border: 0; }
+.ln legend { margin: 0 0 14px; padding: 0; font: 400 26px/1.25 var(--serif); }
+.ln legend .label { display: block; margin: 0 0 4px; }
+.ln .tg-choice:has(input:disabled) { cursor: default; background: none; }
+.ln .tg-choice:has(input:disabled) .tg-box, .ln .tg-choice:has(input:disabled) b { opacity: 0.45; }
+.tg-field .meta { display: block; margin-top: 6px; }
+.ln-made { margin: 0 0 32px; padding: 24px; background: var(--hero); }
+.ln-line { margin: 0; font: 400 clamp(20px, 2.4vw, 25px)/1.45 var(--serif); overflow-wrap: anywhere; user-select: all; }
+.ln-made .actions { margin-top: 18px; }
+.ln-out .note { margin-top: 28px; }
+.ln-all { margin-top: 40px; }
+.ln-all .table { margin-top: 14px; }
+html:not(.js) .ln, html:not(.js) .ln-out { display: none; }
+.say { margin: 14px 0; padding: 14px 18px; border-left: 3px solid var(--fg); background: var(--tint); }
+.part { margin-top: 72px; }
+.plain { margin: 0 0 40px; }
+
 @media print {
   :root { --bg: #fff; --fg: #000; --muted: #333; --rule: #000; --soft: #ccc; --tint: #f4f4f4; }
   .top, .menu-btn, .copy, .copy-value, .skip { display: none; }

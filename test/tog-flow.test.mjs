@@ -1,10 +1,9 @@
-// /tog/create (one screen: a chooser that sends the person to a registry) and /tog/document reading a registry's return.
+// /register (a list that sends the person to a registry) and /tog/document reading a registry's return.
 // Run: node --test test/tog-flow.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { canonicalJson, fingerprint } from "../packages/verify-js/index.js";
-import { decodeFragment, LEGAL } from "../packages/verify-js/tog.js";
 
 const V = JSON.parse(await readFile(new URL("../spec/test-vectors/tog-generator.json", import.meta.url), "utf8"));
 
@@ -37,10 +36,10 @@ async function stand() {   // test/tog-local.mjs in memory: an ephemeral steward
 
 let n = 0;
 const tick = () => new Promise((r) => setTimeout(r, 5));
-async function page({ path = "/tog/create", hash = "" } = {}) {
+async function page({ path = "/register", hash = "" } = {}) {
   const files = await stand(), asked = [];
   const stage = new Node("div");
-  globalThis.document = { getElementById: (id) => (id === "tg-stage" ? stage : null), createElement: (t) => new Node(t), addEventListener() {} };
+  globalThis.document = { getElementById: (id) => (id === (path === "/register" ? "tg-registries" : "tg-stage") ? stage : null), createElement: (t) => new Node(t), addEventListener() {} };
   globalThis.location = { hostname: "localhost", pathname: path, hash, origin: "http://localhost:8773" };
   globalThis.window = { scrollTo() {}, addEventListener() {} };
   globalThis.fetch = async (url) => {
@@ -60,48 +59,19 @@ async function page({ path = "/tog/create", hash = "" } = {}) {
       const i = l.kids[0]; i.checked = !i.checked || i.attrs.type === "radio"; i.fire("change"); },
     type: (id, v) => { const i = find((x) => x.attrs.id === id, id); i.value = v; i.fire("input"); },
     next: () => find((x) => x.tag === "form", "a form").fire("submit"),
-    registry: async () => {   // the registry buttons arrive once the signed directory is read
-      for (let i = 0; i < 100 && !stage.all().some((x) => x.attrs.class?.includes("tg-to")); i++) await tick();
-      const go = stage.all().filter((x) => x.attrs.class?.includes("tg-to"));
-      assert.equal(go.length, 1);
-      assert.match(stage.text, /Available registries \(1\)PRAMPTAprampta\.comPrefix PRAM · codes look like TOG-PRAM-9\d{8}[0-9A-Z]Register with PRAMPTA/);
-      const href = go[0].attrs.href;
-      assert.ok(href.startsWith("https://prampta.com/start#tog=v1.") && !href.includes("?"), href);
-      assert.equal(go[0].attrs.target, "_blank");
-      assert.equal(go[0].attrs.rel, "noopener noreferrer");
-      return { answers: decodeFragment(href.split("#")[1]), open: () => go[0].click() };
-    },
   };
   return p;
 }
-async function person(p, use = "On my website", dob = ["27", "3", "1990"]) {
-  p.press("Start"); p.pick("My likeness"); p.next(); p.pick(use); p.next();
-  p.type("tg-day", dob[0]); p.type("tg-month", dob[1]); p.type("tg-year", dob[2]); p.next();
-}
-async function codeBack(p, code = "TOG-PRAM-900000037K") {
-  const r = await p.registry();
-  r.open();
-  assert.equal(p.screen(), "code");
-  p.type("tg-tog-code", code); p.next();
-  for (let i = 0; i < 50 && !/Pending\./.test(p.text()); i++) await tick();
-  return r.answers;
-}
-
-test("/tog/create is one screen: a chooser that sends the person to a registry and asks nothing itself", async () => {
+test("/register lists the registries, sends the person to one and asks nothing itself", async () => {
   const p = await page();
   for (let i = 0; i < 100 && !p.stage.all().some((x) => x.attrs.class?.includes("tg-to")); i++) await tick();
   const t = p.text();
-  assert.match(t, /Create your ToG.*signed yes or no.*The questions are asked at the registry you choose/);
-  assert.match(t, /pregen\.org is not a registry\.It does not register people or companies and holds no codes\./);
-  assert.match(t, /Choose a registry.*Answer the questions there.*Confirm.*In force/);
   assert.match(t, /Available registries \(1\)PRAMPTAprampta\.comPrefix PRAM · codes look like TOG-PRAM-9\d{8}[0-9A-Z]Register with PRAMPTA/);
   const go = p.stage.all().filter((x) => x.attrs.class?.includes("tg-to"));
   assert.equal(go.length, 1);
   assert.equal(go[0].attrs.href, "https://prampta.com/start?path=tog");
   assert.equal(go[0].attrs.target, "_blank");
   assert.equal(go[0].attrs.rel, "noopener noreferrer");
-  const links = p.stage.all().filter((x) => x.tag === "a").map((x) => x.attrs.href);
-  for (const h of ["/connect", "/create-registry", "/tog/1.0"]) assert.ok(links.includes(h), h);
   assert.equal(p.stage.all().filter((x) => x.tag === "form" || x.tag === "input").length, 0);   // no question is asked here
   assert.deepEqual(p.asked, ["/test/tog-local/steward.json", "/test/tog-local/registries.json"]);
 });

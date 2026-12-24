@@ -1,6 +1,7 @@
 """The ToG 1.0 pages are exactly what tog_pages.py builds from the fixed text, and show its hash.
 Run: python -m pytest spec/tools/test_tog_pages.py"""
 import hashlib
+import html
 import re
 import sys
 from pathlib import Path
@@ -82,3 +83,17 @@ def test_the_shapes_the_sources_use():
     assert t.markdown("1. `a` & b\n2. **c**") == "<ol>\n<li><code>a</code> &amp; b</li>\n<li><strong>c</strong></li>\n</ol>"
     assert t.markdown("> one\n>\n> *two*") == "<blockquote>\n<p>one</p>\n<p><em>two</em></p>\n</blockquote>"
     assert "<th>A</th>" in t.markdown("| A |\n|---|\n| b |") and t.markdown("- x") == "<ul>\n<li>x</li>\n</ul>"
+
+
+def test_tog_l_2_0_is_built_from_its_source_word_for_word():
+    """/tog, /tog/2.0 and the plain text carry the words of tog/2.0/ToG-L-2.0.md, all of them, in order."""
+    words = lambda x: re.findall(r"\w+", x)  # noqa: E731
+    src = words(re.sub(r"(?m)^\|---.*$", "", t.source2()).replace("| Answer | The line |", ""))
+    page = (t.ROOT / "tog.html").read_text(encoding="utf-8")
+    assert page == t.page2() == (t.DIR2 / "index.html").read_text(encoding="utf-8")
+    assert (t.DIR2 / "ToG-L-2.0.txt").read_text(encoding="utf-8") == t.text2()
+    article = re.search(r'<article class="tl-text tl-doc".*?</article>', page, re.S)[0]
+    shown = words(html.unescape(re.sub(r"<[^>]+>", " ", article)).replace("Answer The line", ""))
+    assert shown == src
+    assert words(t.text2()) == src
+    assert len(re.findall(r'<p class="tl-n" id="\d+\.\d+">', article)) == 55

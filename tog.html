@@ -3,21 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ToG-L 1.0 — Terms of Generation Licence — PRE-GEN</title>
-<meta name="description" content="ToG-L 1.0, the Terms of Generation Licence: one common text that says whether AI may generate a person's likeness, a brand or a work, and on what terms. Identifier, SHA-256, plain-words deed and how to get your ToG code.">
-<meta property="og:title" content="ToG-L 1.0 — Terms of Generation Licence — PRE-GEN">
-<meta property="og:description" content="ToG-L 1.0, the Terms of Generation Licence: one common text that says whether AI may generate a person's likeness, a brand or a work, and on what terms. Identifier, SHA-256, plain-words deed and how to get your ToG code.">
-<meta property="og:image" content="https://www.pregen.org/assets/og-tog.png">
+<title>ToG-L 2.0: Terms of Generation Licence</title>
+<meta name="description" content="The full text of ToG-L 2.0. One licence for people and companies: yes, ask or no to each use of what is theirs.">
+<meta property="og:title" content="ToG-L 2.0: Terms of Generation Licence">
+<meta property="og:description" content="The full text of ToG-L 2.0. One licence for people and companies: yes, ask or no to each use of what is theirs.">
+<meta property="og:image" content="https://www.pregen.org/assets/og-tog-2.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.pregen.org/tog">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.pregen.org/tog">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://www.pregen.org/#site", "name": "PRE-GEN", "url": "https://www.pregen.org/homepage"}, {"@type": "CreativeWork", "@id": "https://www.pregen.org/tog#licence", "name": "Terms of Generation Licence, Version 1.0", "alternateName": ["ToG-L 1.0", "ToG-L-1.0"], "identifier": "ToG-L-1.0", "version": "1.0", "url": "https://www.pregen.org/tog", "inLanguage": "en", "isPartOf": {"@id": "https://www.pregen.org/#site"}}]}</script>
 <link rel="icon" type="image/png" href="/assets/pregen-logo.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/tog.css">
 <script src="/theme.js"></script>
 <script src="/site.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Terms of Generation Licence, Version 2.0", "alternateName": ["ToG-L 2.0", "ToG-L-2.0"], "version": "2.0", "url": "https://www.pregen.org/tog/2.0", "inLanguage": "en", "author": {"@type": "Person", "name": "Valerii Egorov"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -25,63 +26,118 @@
 <a class="mark" href="/homepage"><img src="/assets/pregen-mark.png" width="32" height="32" alt=""><span class="mark-name">PREGEN.ORG</span></a>
 <button class="menu-btn" type="button" aria-controls="site-menu" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
 <div class="menu" id="site-menu">
-<nav aria-label="Main"><button class="nav-search" type="button" aria-expanded="false" aria-controls="site-search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span></button><a href="/tog/create">Create your ToG</a><a href="/tog" aria-current="page">The Licence</a><a href="/docs">How it works</a><a href="/connect">Connect your AI</a><a href="/registries">Registries</a><a href="/lookup">Look up a code</a><a href="/downloads">Downloads</a><div class="nav-group"><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-more">More</button><div class="nav-group-list" id="nav-more"><a href="/create-registry">Create a registry</a><a href="/faq">FAQ</a><a href="/support">Support</a><a href="/contact">Contact</a><a href="https://github.com/Pastheroza/PRE-GEN-site">GitHub</a></div></div><a class="donate" href="/support">Donate</a></nav>
+<nav aria-label="Main"><button class="nav-search" type="button" aria-expanded="false" aria-controls="site-search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span></button><a href="/tog" aria-current="page">Licence</a><a href="/record">ToG Record</a><a href="/docs">PRE-GEN</a><a href="/after-gen">AFTER-GEN</a><a href="/tog/create">Get your line</a><a class="donate" href="/contact#support">Donate</a></nav>
 </div>
 </div></header>
-<main id="main"><div class="wrap">
-
-<section class="lic-hero">
+<main id="main"><div class="wrap tl-wrap">
 <h1>Terms of Generation Licence</h1>
-<p class="lic-lead">Version 1.0, November 2026. One common text for everyone: a Holder applies it to its own Matter, and to nothing else, by making a Statement that cites it.</p>
-<p class="lic-lead"><strong>ToG</strong> stands for Terms of Generation: the ToG code that names you in a registry, this licence (ToG-L 1.0) and your Statement of whether AI may generate you.</p>
-<p class="lic-btns"><a class="btn primary" href="/tog/1.0">Read the legal code</a><a class="btn" href="/tog/files/ToG-L-1.0.pdf">PDF</a><a class="btn" href="/tog/1.0/deed">In plain words</a></p>
-</section>
-
-<dl class="lic-dl">
-<dt>Identifier</dt><dd><code>ToG-L-1.0</code>, the only spelling by which a Statement cites it</dd>
-<dt>SHA-256</dt><dd><span class="lic-hash">bfff2e4620d2786f150d0582434b7b9741a12d21637a365a246c7bd203243939</span> <button class="copy-value" type="button" data-copy="bfff2e4620d2786f150d0582434b7b9741a12d21637a365a246c7bd203243939" aria-label="Copy the SHA-256 of ToG-L 1.0">Copy</button>
-<details><summary>How to check</summary><p>Take the <a href="/tog/1.0/legal-code.txt">hashed text</a> and compute its SHA-256, or follow the steps under <a href="/downloads#how-to-check">How to check</a>.</p></details></dd>
-<dt>Text</dt><dd>Fixed since 15 November 2026. On 13 November Section 2(i), Authorised Persons, was added to version 1.0; on 15 November the copyright line was taken out of the title block. From then on a change of meaning takes a new major number, and an earlier version stays in force for every Statement that cites it (Section 16(b)). Statements made before 13 November cite the first text, and those made between 13 and 15 November the second; both are kept unchanged under <a href="/downloads#history">Downloads</a>.</dd>
-</dl>
-
-<h2>Contents</h2>
-<ol class="lic-toc">
-<li><a href="/tog/1.0#section-1">Definitions</a></li>
-<li><a href="/tog/1.0#section-2">Statements</a></li>
-<li><a href="/tog/1.0#section-3">Permission</a></li>
-<li><a href="/tog/1.0#section-4">Reservation of Rights and Notice</a></li>
-<li><a href="/tog/1.0#section-5">Floors</a></li>
-<li><a href="/tog/1.0#section-6">Meaning of the Rules</a></li>
-<li><a href="/tog/1.0#section-7">Change, Stop and Survival</a></li>
-<li><a href="/tog/1.0#section-8">Requirements of the Permission</a></li>
-<li><a href="/tog/1.0#section-9">Acceptance and Promises</a></li>
-<li><a href="/tog/1.0#section-10">Deals</a></li>
-<li><a href="/tog/1.0#section-11">Termination and Reinstatement</a></li>
-<li><a href="/tog/1.0#section-12">Remedies, Fraud and Error</a></li>
-<li><a href="/tog/1.0#section-13">Registries</a></li>
-<li><a href="/tog/1.0#section-14">Warranty, Disclaimer and Limitation of Liability</a></li>
-<li><a href="/tog/1.0#section-15">Interpretation, Law and Courts</a></li>
-<li><a href="/tog/1.0#section-16">Versions, Translations, the Steward and Appendices</a></li>
+<p class="lede">Version 2.0. Four pages, the same text for everyone. Your own terms stand on a separate page, never in this text.</p>
+<p class="actions"><a class="btn primary" href="/tog/create">Get your line</a><a class="btn" href="/tog/files/ToG-L-2.0.pdf">PDF</a><a class="btn" href="/tog/2.0/ToG-L-2.0.txt">Plain text</a><a class="btn" href="/downloads#how-to-check">Check that your copy is exact</a></p>
+<div class="note tl-before"><p><strong>Before you release under a "yes".</strong> The licence asks for a ToG Record first <a href="#section-3">(section 3)</a>. No registry keeps ToG Records yet, so a public "yes" is not open for releases today. "No" and "ask" work now. When an owner says yes to someone who asked, the two can agree in writing that no record is needed <a href="#2.8">(2.8)</a>.</p></div>
+<p class="meta"><strong>Version.</strong> This text is fixed. A correction gets a new number, and work stays under the version it was made under <a href="#10.5">(10.5)</a>. Earlier version: <a href="/tog/1.0">ToG-L 1.0</a>.</p>
+<article class="tl-text tl-doc" id="licence">
+<header class="tl-head">
+<h2 id="terms-of-generation-licence">Terms of Generation Licence</h2>
+<p><strong>ToG-L 2.0</strong></p>
+<p>Version 2.0, December 2026</p>
+<p>https://pregen.org/tog</p>
+</header>
+<p><strong>This licence is my answer to everyone who wants to use what is mine. I give it in advance, so that you know the terms before you begin.</strong></p>
+<p>“I” means the owner, a person or a company. “You” means everyone who takes part: the maker, the AI service, and the platform that shows the work.</p>
+<p>One line, with a link to this licence, stands next to what is mine. Examples of the line are at the end of this licence.</p>
+<p>Three layers apply, in this order:</p>
+<ol>
+<li><strong>The law</strong> of every country concerned: where the person lives, where the maker is, where the AI service and the registry operate, and where the work is released.</li>
+<li><strong>The owner’s answer:</strong> this licence and “My terms”.</li>
+<li><strong>The maker’s answer.</strong> When you make something new, you answer for it yourself, within what you were given. To whoever builds on it next, you answer as the owner.</li>
 </ol>
-
-<h2>Apply it</h2>
-<ul class="lic-apply">
-<li><a href="/tog/create">Create your ToG</a><span>Holders: a person or a company · Appendices A, B, C</span></li>
-<li><a href="/connect">Connect your AI</a><span>AI providers · Appendix D</span></li>
-<li><a href="/tog/1.0#section-9">Section 9(j), Platforms</a><span>Platforms · Appendix E</span></li>
-<li><a href="/downloads">Examples of each copy</a><span>PDF</span></li>
-</ul>
-
+<p>A lower layer never opens what a higher layer closes, and never takes away what the law lets you do without asking.</p>
+<h2 id="section-1">1. Whose answer counts</h2>
+<p class="tl-n" id="1.1"><span>1.1</span> I answer only for what is mine: a thing I hold the rights to, a thing I made if nobody else holds the rights to it, or a system I run.</p>
+<p class="tl-n" id="1.2"><span>1.2</span> A person’s likeness is the face, voice, body, name or anything else the person is recognised by. Only that person answers for it, or someone the law lets answer for them.</p>
+<p class="tl-n" id="1.3"><span>1.3</span> If several people own a thing together, each of them must say “yes”, unless they have chosen one of them to answer for all.</p>
+<p class="tl-n" id="1.4"><span>1.4</span> The answer that counts is my current one, given where I publish my things or in my own ToG Record. A “yes” from anyone else opens nothing.</p>
+<h2 id="section-2">2. One answer for each action</h2>
+<p class="tl-n" id="2.1"><span>2.1</span> The main actions are to copy a thing, to make something new from it by hand, to make something new from it with AI, to train AI on it, and to test its security. I may name any other action, such as showing the thing as it is, using a program, building an object from a drawing, or analysing data.</p>
+<p class="tl-n" id="2.2"><span>2.2</span> To each action I answer “yes”, “ask” or “no”. An action without an answer is not a “yes”. Ask me.</p>
+<p class="tl-n" id="2.3"><span>2.3</span> “Yes” opens only what it names. A plain “yes” opens making something new, by hand or with AI. A “yes” to something new includes releasing it, showing it, and making the copies needed only for that work. Everything else must be named, including any selling, copying, training, and use of my own likeness.</p>
+<p class="tl-n" id="2.4"><span>2.4</span> “No” takes effect at once, free of charge and without a record. A plain “no” closes every action.</p>
+<p class="tl-n" id="2.5"><span>2.5</span> Training AI means teaching a model from my thing. Tuning a model only to make the new work I allowed is part of making that work with AI, if the tuned copy stays with the AI service, is used for nothing else, is given to nobody, and is deleted when the permission ends.</p>
+<p class="tl-n" id="2.6"><span>2.6</span> Selling means taking money for my thing itself, or any money a new work brings its maker, such as a price, a subscription or advertising income. Voluntary donations are not selling.</p>
+<p class="tl-n" id="2.7"><span>2.7</span> A “yes” to testing security names the systems, the people and the last day.</p>
+<p class="tl-n" id="2.8"><span>2.8</span> A contract between you and me comes first. After it come my answer to you personally, my answer for this one thing, and my general answer, in that order. If two answers of the same kind differ on the same action, the stricter one counts.</p>
+<h2 id="section-3">3. The ToG Record</h2>
+<p class="tl-n" id="3.1"><span>3.1</span> Before you release something new made from mine, enter it in a ToG Record. The record holds a fingerprint of your work, what the work is made from, a copy of my answer and the day you saw it, everyone inside the work, and the date of entry.</p>
+<p class="tl-n" id="3.2"><span>3.2</span> The registry that keeps the record may be anyone independent of you, provided that everyone can find the record by its number and nobody can change its past. A record by itself permits nothing.</p>
+<p class="tl-n" id="3.3"><span>3.3</span> Drafts, exact copies and uses that make nothing new need no record.</p>
+<p class="tl-n" id="3.4"><span>3.4</span> Releasing without a record breaks this licence (section 8).</p>
+<p class="tl-n" id="3.5"><span>3.5</span> Always credit me, and do not pass your work off as mine.</p>
+<p class="tl-n" id="3.6"><span>3.6</span> Each of you answers for your own part, and one record serves all of you. If a service or a platform checked my answer, and stopped once it learned of a mistake, I will not hold it at fault for what its user hid. A service or a platform that chose not to look, or knew and carried on, answers as well.</p>
+<h2 id="section-4">4. When my answer is “ask”</h2>
+<p class="tl-n" id="4.1"><span>4.1</span> Tell me what you are making, where it will appear, and whether there is money in it.</p>
+<p class="tl-n" id="4.2"><span>4.2</span> I reply “yes”, “no” or “try it first”. After “try it first”, show me the finished work, and release it only when I clearly say <strong>“Release it”</strong>. After a “yes”, no “Release it” is needed. “Release it” goes into the record like a “yes”.</p>
+<p class="tl-n" id="4.3"><span>4.3</span> My reply counts only if it is mine under section 1 and comes from the contact given with my answer. Silence opens nothing.</p>
+<p class="tl-n" id="4.4"><span>4.4</span> A new version or a new place is a new question.</p>
+<h2 id="section-5">5. Everyone inside is named</h2>
+<p class="tl-n" id="5.1"><span>5.1</span> Your record names every person inside your work, and every thing inside it that belongs to someone else. Each person chooses the name that is shown. Naming someone in the credits or in a record is not a use of their likeness.</p>
+<p class="tl-n" id="5.2"><span>5.2</span> If you name another record, you need not repeat what it already lists.</p>
+<p class="tl-n" id="5.3"><span>5.3</span> Money is agreed before release and written down, either as a single payment or as a share of the money received, not of the profit. Only the parties see the amounts.</p>
+<p class="tl-n" id="5.4"><span>5.4</span> If nothing was agreed about money, no payment is owed, only credit by name.</p>
+<p class="tl-n" id="5.5"><span>5.5</span> When you sell your work, its terms go with it, and the buyer must accept them in writing. What you already owe stays yours until it is paid.</p>
+<h2 id="section-6">6. The tree of permissions</h2>
+<p class="tl-n" id="6.1"><span>6.1</span> Permissions form a tree. The owner is the root, and everyone who builds with permission is a branch. Each owner from the root to you permits you directly, within the limits they set, and may hold you to them.</p>
+<p class="tl-n" id="6.2"><span>6.2</span> My “yes” does not open other people’s things or likeness inside my thing. You may pass on only what you were allowed to pass on.</p>
+<p class="tl-n" id="6.3"><span>6.3</span> If you build on a work with someone else inside, name its record in yours. A mod, for example, names the record of the game. If the work has no record, ask its owner before you release.</p>
+<p class="tl-n" id="6.4"><span>6.4</span> If a permission your work depends on was false, take out what it covered as soon as you learn of this. The rest of your work stays.</p>
+<p class="tl-n" id="6.5"><span>6.5</span> After release, someone else’s missing record does not affect your work, if the permissions themselves were real.</p>
+<h2 id="section-7">7. If I change my answer</h2>
+<p class="tl-n" id="7.1"><span>7.1</span> I may change my answer on any day. The new answer works only forward.</p>
+<p class="tl-n" id="7.2"><span>7.2</span> What you finished under my “yes” or “Release it” stays with you on the same terms. You may still release it, with a record, and keep showing it, and sell it if I allowed that.</p>
+<p class="tl-n" id="7.3"><span>7.3</span> Make nothing new under the old answer, except as 7.4 allows. If you did not know that my answer had changed, stop when you learn of it. You may still repair what you have released, if you add nothing new made from my thing.</p>
+<p class="tl-n" id="7.4"><span>7.4</span> If you entered a work you had begun in a ToG Record before my answer changed, you may finish that one work and release it within 12 months, on the old terms. The entry must show work already made for it. A name or an idea alone is not enough, and a sequel or an addition is another work. New use of a person’s likeness stops at once, but what was already made for that work stays. A contract or “My terms” may set another period, if it was set before you began.</p>
+<p class="tl-n" id="7.5"><span>7.5</span> A contract between you and me decides when the new answer starts. If the contract is silent, at once.</p>
+<p class="tl-n" id="7.6"><span>7.6</span> Your work counts as finished on the earliest day that someone independent of you, such as a registry or a store, can confirm. Loose pieces made in advance and kept in stock are not a finished work, unless our contract says otherwise.</p>
+<h2 id="section-8">8. Putting a mistake right</h2>
+<p class="tl-n" id="8.1"><span>8.1</span> Putting a mistake right after release is called AFTER-GEN.</p>
+<p class="tl-n" id="8.2"><span>8.2</span> If you forgot the record, the credit or a payment, put it right within 30 days of learning of it, and the permission returns. You need not ask me. This applies while my “yes” or “Release it” still stands, and also when section 7 lets you keep or release the work.</p>
+<p class="tl-n" id="8.3"><span>8.3</span> If someone’s likeness was released without that person’s “yes” or “Release it” for that use, take the likeness down at once, then ask that person.</p>
+<p class="tl-n" id="8.4"><span>8.4</span> In any other case, or after the 30 days, ask me. I may allow the work afterwards on my terms, or tell you to take it down.</p>
+<p class="tl-n" id="8.5"><span>8.5</span> Until the mistake is put right, you have no permission for that work. If only the record was forgotten, you need not take the work down while you put this right.</p>
+<p class="tl-n" id="8.6"><span>8.6</span> The record keeps the day of release, the day of correction, and the word “after”.</p>
+<p class="tl-n" id="8.7"><span>8.7</span> If you checked honestly and an answer turned out to be false, stop and put it right, and I will not hold you at fault. If you knew, or chose not to look, I will hold you at fault.</p>
+<h2 id="section-9">9. The law</h2>
+<p class="tl-n" id="9.1"><span>9.1</span> This licence takes away nothing that the law lets you do without asking me, and allows nothing that the law forbids.</p>
+<p class="tl-n" id="9.2"><span>9.2</span> My answer does not replace a permit, or the consent of anyone else, where the law requires it.</p>
+<p class="tl-n" id="9.3"><span>9.3</span> Where the laws of several countries apply, follow the stricter one. For a person’s likeness, the law of that person’s country always counts.</p>
+<p class="tl-n" id="9.4"><span>9.4</span> I give my thing as it is, and promise only that the answer is mine.</p>
+<p class="tl-n" id="9.5"><span>9.5</span> By using my thing under my “yes” or “Release it”, you accept this licence.</p>
+<h2 id="section-10">10. This text and “My terms”</h2>
+<p class="tl-n" id="10.1"><span>10.1</span> The text of this licence is the same for everyone and free to use. Nobody has the right to approve owners or registries.</p>
+<p class="tl-n" id="10.2"><span>10.2</span> My own terms stand only in “My terms”, a separate page linked from my line. Where they differ from this licence, they prevail.</p>
+<p class="tl-n" id="10.3"><span>10.3</span> “My terms” cannot open what is not mine, take back what is already made, or change the 30 days in section 8 or the protection of those who checked honestly.</p>
+<p class="tl-n" id="10.4"><span>10.4</span> Completed “My terms” always state whose thing it is, what it is, the answers, and the date. “Ask” always needs a contact, there or in the line.</p>
+<p class="tl-n" id="10.5"><span>10.5</span> Your work stays under the version of this licence it was made under. If translations differ, the English text counts.</p>
+<h2 id="examples-of-the-line">Examples of the line</h2>
+<div class="table"><table>
+<thead><tr><th>Answer</th><th>The line</th></tr></thead>
+<tbody>
+<tr><td><strong>Yes</strong></td><td>ToG-L 2.0: yes. Make something new from this, by hand or with AI. Credit me, and record your work before release.</td></tr>
+<tr><td><strong>Ask</strong></td><td>ToG-L 2.0: ask. Ask me first: <em>my contact</em></td></tr>
+<tr><td><strong>No</strong></td><td>ToG-L 2.0: no. Do not copy or remake this. Every action is closed.</td></tr>
+<tr><td><strong>Yes, within limits</strong></td><td>ToG-L 2.0: yes, within limits. My voice, in mods of this game only: <em>link to my terms</em></td></tr>
+</tbody></table></div>
+<p class="tl-end">END OF TERMS AND CONDITIONS</p>
+<p class="tl-end">Written by Valerii Egorov (pastheroza). Free for everyone to use.</p>
+</article>
 </div></main>
 <nav class="ask-bar" aria-label="Ask an assistant about PRE-GEN"><a href="https://chatgpt.com/?prompt=Explain%20PRE-GEN%2C%20the%20open%20protocol%20for%20asking%20permission%20before%20AI%20generates%20a%20real%20person%2C%20character%20or%20brand.%20Read%20https%3A//www.pregen.org/llms.txt%20and%20https%3A//www.pregen.org/get-started.md%20first%2C%20then%20tell%20me%20what%20it%20does%2C%20how%20an%20AI%20service%20uses%20it%2C%20and%20what%20a%20signed%20answer%20proves." target="_blank" rel="noopener"><svg class="ask-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>Ask ChatGPT</a><a href="https://claude.ai/new?q=Explain%20PRE-GEN%2C%20the%20open%20protocol%20for%20asking%20permission%20before%20AI%20generates%20a%20real%20person%2C%20character%20or%20brand.%20Read%20https%3A//www.pregen.org/llms.txt%20and%20https%3A//www.pregen.org/get-started.md%20first%2C%20then%20tell%20me%20what%20it%20does%2C%20how%20an%20AI%20service%20uses%20it%2C%20and%20what%20a%20signed%20answer%20proves." target="_blank" rel="noopener"><svg class="ask-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>Ask Claude</a><button class="ask-copy" type="button">Copy for AI</button></nav>
 <footer class="foot"><div class="wrap">
 <div class="foot-top">
-<div class="foot-brand"><a class="mark" href="/homepage"><img src="/assets/pregen-mark.png" width="56" height="56" alt="PRE-GEN"></a><p>Pre-Generative Authorization Protocol. AI asks before it generates a real person.</p></div>
+<div class="foot-brand"><a class="mark" href="/homepage"><img src="/assets/pregen-mark.png" width="56" height="56" alt="PRE-GEN"></a><p>ToG-L is the owner's answer. PRE-GEN is the check before AI acts.</p></div>
 <nav class="foot-cols" aria-label="Site">
-<div><p class="foot-h">Start</p><a href="/tog/create">Create your ToG</a><a href="/connect">Connect your AI</a><a href="/create-registry">Create a registry</a><a href="/lookup">Look up a code</a></div>
-<div><p class="foot-h">Learn</p><a href="/tog">The Licence</a><a href="/docs">How it works</a><a href="/docs/two-layers">Two layers</a><a href="/faq">FAQ</a><a href="/protect">Protect your likeness</a><a href="/llms.txt">llms.txt</a></div>
-<div><p class="foot-h">Project</p><a href="/registries">Registries</a><a href="https://github.com/Pastheroza/PRE-GEN-site">GitHub</a><a href="https://github.com/Pastheroza/PRE-GEN-site/tree/main/spec">Specification</a><a href="/downloads">Downloads</a><a href="/support">Support</a></div>
-<div><p class="foot-h">Legal</p><a href="/legal#terms">Terms</a><a href="/legal#privacy">Privacy</a><a href="/contact">Contact</a><a href="/map">Site map</a></div>
+<div><p class="foot-h">Start</p><a href="/tog/create">Get your line</a><a href="/tog">Read the licence</a><a href="/lookup">Look up a code</a><a href="/register">Register for PRE-GEN checks</a><a href="/quiz">Take the quiz</a></div>
+<div><p class="foot-h">Build</p><a href="/connect">Connect your AI</a><a href="/create-registry">Run a registry</a><a href="/registries">Registries</a><a href="https://github.com/Pastheroza/PRE-GEN-site/tree/main/spec">Specification</a><a href="https://github.com/Pastheroza/PRE-GEN-site">GitHub</a></div>
+<div><p class="foot-h">About</p><a href="/faq">FAQ</a><a href="/contact">Contact and support</a><a href="/downloads">Downloads</a><a href="/legal#terms">Legal</a><a href="/legal#privacy">Privacy</a><a href="/llms.txt">llms.txt</a></div>
 </nav>
 </div>
 <div class="foot-bottom"><p>&copy; 2026 Valerii Egorov. Open standard.</p></div>

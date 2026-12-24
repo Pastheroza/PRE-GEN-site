@@ -1,7 +1,7 @@
-// /tog/create and /tog/document (spec/drafts/tog-funnel.md): one module that imports only the ToG library, the CSP kept, the
+// /register and /tog/document (spec/drafts/tog-funnel.md): one module that imports only the ToG library, the CSP kept, the
 // date of birth and the answers never anywhere but the fragment, only the one common legal text named (ToG-L 1.0 public
-// draft 3, with its hash and link), /tog/create public and /tog/document never indexed, and "Create your ToG" in every
-// page's menu. The cards: packages/verify-js/test/tog.test.js; the screens: test/tog-flow.test.mjs.
+// draft 3, with its hash and link), /register public and /tog/document never indexed, and the same menu on every
+// page. The cards: packages/verify-js/test/tog.test.js; the screens: test/tog-flow.test.mjs.
 // Run: node --test test/tog-page.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -9,7 +9,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 
 const read = (f) => readFileSync(new URL("../" + f, import.meta.url), "utf8");
 const exists = (f) => existsSync(new URL("../" + f, import.meta.url));
-const html = read("tog/create.html"), licence = read("tog.html"), doc = read("tog/document.html"), js = read("tog.js");
+const html = read("register.html"), licence = read("tog.html"), doc = read("tog/document.html"), js = read("tog.js");
 
 test("both pages load only their module, which imports only the ToG library; no inline script or style", () => {
   for (const page of [html, doc]) {
@@ -21,11 +21,11 @@ test("both pages load only their module, which imports only the ToG library; no 
   assert.match(read("vercel.json"), /style-src 'self';/);
 });
 
-test("/tog/create is public, /tog/document is never indexed and sends no referrer", () => {
+test("/register is public, /tog/document is never indexed and sends no referrer", () => {
   assert.doesNotMatch(html, /noindex|DRAFT|[Nn]ot public/);
   assert.match(doc, /<meta name="robots" content="noindex">/);
   assert.match(doc, /<meta name="referrer" content="no-referrer">/);
-  for (const url of ["/tog", "/tog/create", "/tog/1.0", "/tog/1.0/deed"]) assert.match(read("sitemap.xml"), new RegExp(`pregen\\.org${url}<`));
+  for (const url of ["/tog", "/tog/create", "/register", "/tog/1.0", "/tog/1.0/deed"]) assert.match(read("sitemap.xml"), new RegExp(`pregen\\.org${url}<`));
   assert.doesNotMatch(read("sitemap.xml"), /tog\/document/);
 });
 
@@ -49,7 +49,7 @@ test("one common legal text: the pages name only ToG-L 1.0, link it, and never b
   assert.match(js, /el\("a", \{ href: "\/tog\/1\.0" \}, "Read the legal code"\)/);
   assert.match(js, /el\("a", \{ href: "\/tog\/1\.0\/deed" \}, "Read it in plain words"\)/);
   for (const f of ["tog/1.0/index.html", "tog/1.0/deed.html", "tog/1.0/legal-code.txt"]) assert.ok(exists(f), f);
-  for (const f of ["tog.html", "tog/create.html", "tog/document.html", "tog/1.0/index.html", "tog/1.0/deed.html", "homepage.html"]) {
+  for (const f of ["tog.html", "tog/create.html", "register.html", "tog/document.html", "tog/1.0/index.html", "tog/1.0/deed.html", "homepage.html"]) {
     for (const [, href] of read(f).matchAll(/href="(\/[^"#]*)"/g)) {
       const p = href.slice(1);
       assert.ok([p, p + ".html", p + "/index.html"].some(exists), `${f}: ${href}`);
@@ -57,7 +57,7 @@ test("one common legal text: the pages name only ToG-L 1.0, link it, and never b
   }
 });
 
-test("every page's menu opens with Create your ToG, then the Licence", () => {
+test("every page has the same header and footer, the current page aside", () => {
   const pages = [];
   const walk = (d) => readdirSync(new URL("../" + d, import.meta.url)).forEach((f) => {
     const p = d + f;
@@ -66,22 +66,23 @@ test("every page's menu opens with Create your ToG, then the Licence", () => {
     else if (p.endsWith(".html")) pages.push(p);
   });
   walk("");
-  const menus = pages.filter((p) => read(p).includes('<nav aria-label="Main">'));
-  assert.ok(menus.length >= 25, String(menus.length));
-  for (const p of menus) assert.match(read(p), /<nav aria-label="Main">(<button class="nav-search"[^]*?<\/button>)?<a href="\/tog\/create"( aria-current="page")?>Create your ToG<\/a><a href="\/tog"( aria-current="page")?>The Licence<\/a>/, p);
+  const part = (p, tag) => (read(p).match(new RegExp(`<${tag} class="(top|foot)">[^]*?</${tag}>`)) || [""])[0].replaceAll(' aria-current="page"', "");
+  const menu = [...part("404.html", "header").matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map((m) => m[2]);
+  assert.deepEqual(menu, ["Licence", "ToG Record", "PRE-GEN", "AFTER-GEN", "Get your line"]);
+  assert.ok(pages.length >= 30, String(pages.length));
+  for (const p of pages) for (const tag of ["header", "footer"]) assert.equal(part(p, tag), part("404.html", tag), `${p}: ${tag}`);
 });
 
-// The home page's card names ToG-L 1.0 and links the text; the hash stands on /tog (founder, 2026-11-14).
-test("/tog is the Licence: /tog cites the hash of tog/1.0/legal-code.txt, the homepage links it; no script of their own", async () => {
-  const { createHash } = await import("node:crypto");
-  const h = createHash("sha256").update(readFileSync(new URL("../tog/1.0/legal-code.txt", import.meta.url))).digest("hex");
-  assert.match(licence, new RegExp(`<span class="lic-hash">${h}</span>`));
-  assert.match(licence, /<code>ToG-L-1\.0<\/code>/);
-  assert.match(read("homepage.html"), /<p class="lic-card-t">ToG-L 1\.0<small>Terms of Generation Licence<\/small><\/p>\n<p class="lic-card-links"><a href="\/tog">Read online<\/a>/);
+// /tog and /tog/2.0 are built from one source by spec/tools/tog_pages.py; test_tog_pages.py compares them word for word.
+test("/tog is ToG-L 2.0, its permanent address is /tog/2.0, the homepage links it; no script of their own", () => {
+  assert.equal(licence, read("tog/2.0/index.html"));
+  assert.match(licence, /Before you release under a "yes"/);
+  assert.match(read("homepage.html"), /<a class="btn" href="\/tog">Read the licence<\/a>/);
   for (const page of [licence, read("homepage.html")]) {
     assert.deepEqual(page.match(/<script(?! type="application\/ld\+json")[^>]*>/g), ['<script src="/theme.js">', '<script src="/site.js" defer>']);
     assert.doesNotMatch(page, /\sstyle=|<style/);
   }
+  for (const f of ["tog/1.0/index.html", "tog/1.0/deed.html"]) assert.match(read(f), /<strong>Earlier version\.<\/strong> Statements that cite ToG-L 1\.0 stay valid/);
 });
 
 test("the local stand is never deployed nor committed", () => {

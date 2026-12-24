@@ -1,7 +1,7 @@
-// /tog/create and /tog/document. /tog/create is a chooser: the questions are asked at the registry the person picks
-// (today prampta.com/start), which issues the code (spec/drafts/tog-funnel.md). /tog/document reads the registry's
-// return (#code=…&tog=v1.…) and shows the one ToG statement (HTML for a website, plain text for a profile, or only the
-// code), which cites the one common legal text and carries the line "ToG: <code>", so publishing it is the proof.
+// /register and /tog/document. /register lists the registries of the signed list: the questions are asked at the registry
+// the person picks (today prampta.com/start), which issues the code (spec/drafts/tog-funnel.md). /tog/document reads the
+// registry's return (#code=…&tog=v1.…) and shows the one ToG statement (HTML for a website, plain text for a profile, or
+// only the code), which cites the one common legal text and carries the line "ToG: <code>", so publishing it is the proof.
 // Nothing is sent from here: the answers travel from the registry to this page in the URL fragment, which browsers never
 // send to a server.
 import { card, companyRules, cardCompany, offeredRegistries, loadDirectory, proofLine, issuerOf, checkChar, parseCode,
@@ -9,14 +9,13 @@ import { card, companyRules, cardCompany, offeredRegistries, loadDirectory, proo
 import { holderCopy } from "/tog-copy.js";
 
 const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
-const DOCUMENT = /\/tog\/document\/?$/.test(location.pathname);
 const BARE = "PRAM";   // the bare namespace (TOG-0000016) belongs to PRAMPTA (TOG-CODE.md §5)
 const stage = document.getElementById("tg-stage");
 
 let S, trail;
 function reset() {
   S = { holder: "", done: null, view: null };
-  trail = ["intro"];
+  trail = ["broken"];
 }
 
 // ---- building blocks -----------------------------------------------------------------------------------------------
@@ -47,9 +46,6 @@ function copyBlock(title, text, note) {
 }
 const rich = (line) => line.split(/\*\*(.+?)\*\*/).map((part, i) => (i % 2 ? el("strong", {}, part) : part));
 const plain = (line) => line.replace(/\*\*/g, "");
-/** pregen.org keeps the protocol and this form; registries register people and companies (founder, 2026-11-12). */
-const notRegistry = () => el("div", { class: "tg-notice" }, el("b", {}, "pregen.org is not a registry."),
-  el("p", {}, "It does not register people or companies and holds no codes. Registries do: you choose one, it confirms your identity and your rights, and after that your ToG code takes effect."));
 /** An example code of a registry's form: the first example serial (900000000 and up, never issued) with a check. */
 function example(prefix) {
   for (let s = 900000001; s < 900000100; s++) {
@@ -109,42 +105,29 @@ function sheet(st) {
 /** A company's /.well-known/tog.json, in the form its home registry checks (tog-funnel.md, The return). */
 const togJson = (prefix, record, claim) => JSON.stringify({ tog: 1, registered: [{ notary: prefix, record, claim }] }, null, 2);
 
+// ---- /register: the registries to choose from ----------------------------------------------------------------------
+function chooser(list) {
+  list.replaceChildren(el("p", { class: "meta" }, "Loading the signed list of registries…"));
+  return registries().then((offered) => {
+    offered.sort((a, b) => a.name.localeCompare(b.name));   // by name, so that no registry holds the first place
+    list.replaceChildren(el("h2", { class: "label" }, `Available registries (${offered.length})`),
+      ...(offered.length ? offered.map((r) => {
+        const to = new URL(r.start); to.searchParams.set("path", "tog");
+        return el("div", { class: "tg-reg" },
+          el("dl", {}, el("dt", {}, r.name), el("dd", {}, new URL(r.start).host),
+            el("dd", {}, "Prefix ", el("span", { class: "mono" }, r.prefix), " · codes look like ", el("span", { class: "mono tg-nowrap" }, example(r.prefix)))),
+          el("a", { class: "btn primary tg-to", href: to.href, target: "_blank", rel: "noopener noreferrer" }, `Register with ${r.name}`));
+      }) : [el("p", {}, "No registry takes registrations yet.")]));
+  }, () => list.replaceChildren(el("p", {}, "The signed list of registries could not be loaded. Try again later.")));
+}
+
 // ---- screens: each returns {title, hint?, body, next?, cta?, label?} -----------------------------------------------
 const SCREENS = {
-  intro() {
-    const list = el("div", { class: "tg-registries", "aria-live": "polite" }, el("p", { class: "meta" }, "Loading the signed list of registries…"));
-    registries().then((offered) => {
-      offered.sort((a, b) => a.name.localeCompare(b.name));   // by name, so that no registry holds the first place
-      list.replaceChildren(el("h2", { class: "label" }, `Available registries (${offered.length})`),
-        ...(offered.length ? offered.map((r) => {
-          const to = new URL(r.start); to.searchParams.set("path", "tog");
-          return el("div", { class: "tg-reg" },
-            el("dl", {}, el("dt", {}, r.name), el("dd", {}, new URL(r.start).host),
-              el("dd", {}, "Prefix ", el("span", { class: "mono" }, r.prefix), " · codes look like ", el("span", { class: "mono tg-nowrap" }, example(r.prefix)))),
-            el("a", { class: "btn primary tg-to", href: to.href, target: "_blank", rel: "noopener noreferrer" }, `Register with ${r.name}`));
-        }) : [el("p", {}, "No registry takes ToG statements yet.")]));
-    }, () => list.replaceChildren(el("p", {}, "The signed list of registries could not be loaded. Try again later.")));
-    return { big: true, label: "PRE-GEN Protocol", title: "Create your ToG",
-      hint: "A ToG is your signed yes or no on whether AI may generate your likeness, your brand or your products. The questions are asked at the registry you choose. Your registry issues your ToG code.",
-      body: [
-        notRegistry(),
-        el("ol", { class: "gsteps" }, [
-          ["Choose a registry", "Pick one from the list below. It opens in a new tab."],
-          ["Answer the questions there", "The registry asks what AI may and may not do, and records your statement."],
-          ["Confirm", "The registry confirms your identity and your rights. Publishing your ToG statement on a website or profile you control confirms the code is yours."],
-          ["In force", "Once confirmed, your ToG code takes effect for every registry and AI service on PRE-GEN Protocol."],
-        ].map(([h, p], i) => el("li", {}, el("span", { class: "n" }, String(i + 1)), el("div", {}, el("h2", {}, h), el("p", {}, p))))),
-        list,
-        el("p", { class: "meta tg-fine" }, "Your AI service needs no ToG code. ", el("a", { href: "/connect" }, "Connect your AI"), "."),
-        el("p", { class: "meta tg-fine" }, "To register people or companies yourself, ", el("a", { href: "/create-registry" }, "create a registry"), "."),
-        el("p", { class: "meta tg-fine" }, `Under ${LEGAL.label}, one common text for everyone. `, el("a", { href: "/tog/1.0" }, "Read the legal code"), "."),
-      ] };
-  },
   result() { return result(S.done); },
   broken() {
     return { label: "ToG statement", title: "This link holds no ToG statement",
       hint: "It may have been cut short when it was copied. Open the link your registry gave you again, or start here.",
-      body: el("p", { class: "tg-actions" }, el("a", { class: "btn primary", href: "/tog/create" }, "Create your ToG")) };
+      body: el("p", { class: "tg-actions" }, el("a", { class: "btn primary", href: "/register" }, "Register for PRE-GEN checks")) };
   },
 };
 
@@ -228,7 +211,7 @@ function result(done) {
       copyPart(done, looked),
       keep && copyBlock("Link to this statement", keep, "Bookmark it to come back. The statement is in the part after #, which is read in your browser and never sent to a server."),
       el("h2", {}, "The legal text"), el("p", {}, `Your statement is made under ${LEGAL.label}, one common text for everyone.`), legalLinks(),
-      el("p", { class: "tg-actions" }, el("a", { class: "btn", href: "/tog/create" }, "Start a new statement"))] };
+      el("p", { class: "tg-actions" }, el("a", { class: "btn", href: "/register" }, "Start a new statement"))] };
 }
 
 // ---- the network: the signed list of registries, and a code's status ----------------------------------------------
@@ -263,17 +246,18 @@ async function fromReturn() {
 // ---- the frame -----------------------------------------------------------------------------------------------------
 function render() {
   const name = trail.at(-1), s = SCREENS[name]();
-  const h = el("h1", { id: "tg-h", class: s.big ? "tg-h tg-h--big" : "tg-h", tabindex: "-1" }, s.title);
-  const head = [el("p", { class: "label tg-step" }, s.label || "Create your ToG"), h, s.hint && el("p", { class: "tg-hint" }, s.hint)];
+  const h = el("h1", { id: "tg-h", class: "tg-h", tabindex: "-1" }, s.title);
+  const head = [el("p", { class: "label tg-step" }, s.label), h, s.hint && el("p", { class: "tg-hint" }, s.hint)];
   stage.replaceChildren(el("div", { class: "tg-screen", "data-screen": name }, head, el("div", { class: "tg-body" }, s.body)));
   h.focus({ preventScroll: true });
   window.scrollTo(0, 0);
 }
 
-reset();
+const list = document.getElementById("tg-registries");
+if (list) chooser(list);
 const show = () => fromReturn().then((done) => {
   reset();
   if (done) { S.done = done; S.view = "site"; trail = ["result"]; } else trail = ["broken"];
   render();
 });
-if (DOCUMENT) { show(); window.addEventListener("hashchange", show); } else render();
+if (stage) { show(); window.addEventListener("hashchange", show); }

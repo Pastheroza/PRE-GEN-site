@@ -1,9 +1,8 @@
 // /quiz: what do you want to protect, seven questions, a score from 1 to 8 for how likely a fake or a copy is, what to do next.
 // Everything stays in this page: no storage, no network call, no cookie, no counter (legal.html: Clarity does not load here; site.js skips this page and
 // test/clarity.test.mjs checks it; test/quiz.test.mjs checks the rest). The answers are held in a variable until the page is closed.
-const CREATE = "/tog/create";                                // every registry in the signed list, on equal terms: the quiz names none
+const CREATE = "/tog/create";
 const REGISTRIES = "/registries";
-const ORGS = "/organizations";
 const CONNECT = "/connect";
 
 // Seven questions for each kind, one screen each. d: which part of the result it belongs to ("copy": what AI has to work with,
@@ -51,23 +50,21 @@ const TEAM = [
   past("Has anyone posed as your team?"),
 ];
 
-// Only what a ToG can state today.
-const ASKS = "Services that follow PRE-GEN ask before they generate.";
-const mine = (what) => `A ToG is your dated, signed \u201cno\u201d to AI, or your terms. ${ASKS} If a ${what} appears, your answer is already on record.`;
+// What the result offers: the line is the answer; a registry is what AI services that follow PRE-GEN ask.
+const LINE = "Add one line to it for people and AI: ask me first, or no.";
+const REGISTER = ["Register for PRE-GEN checks", "/register"];
 export const CATS = [
-  { id: "face", pick: "My face and voice", noun: "fake", about: "you", qs: PERSON,
-    does: mine("fake") },
-  { id: "child", pick: "My child\u2019s face and voice", noun: "fake", about: "your child", qs: CHILD,
-    does: `A ToG for a child is a dated, signed \u201cno\u201d from a parent or legal guardian. ${ASKS} If a fake appears, that answer is already on record.` },
-  { id: "brand", pick: "My company or brand", noun: "copy", about: "your brand", qs: THING, does: mine("copy") },
-  { id: "character", pick: "A character or mascot", noun: "copy", about: "your character", qs: THING,
-    does: mine("copy") },
-  { id: "work", pick: "Art, music, film or design", noun: "copy", about: "your work", qs: THING, does: `${mine("copy")} One ToG covers one work.` },
-  { id: "product", pick: "A product or 3D design", noun: "copy", about: "your product", qs: THING, does: mine("copy") },
-  { id: "ai", pick: "My AI product or app", noun: "copy", about: "your AI product", qs: THING, does: mine("copy") },
+  { id: "face", pick: "My face and voice", noun: "fake", about: "you", qs: PERSON, also: REGISTER,
+    does: "Add one line to your profile: ask me first, or no. You can also register, so that AI services that follow PRE-GEN can ask before they generate you." },
+  { id: "child", pick: "My child\u2019s face and voice", noun: "fake", about: "your child", qs: CHILD, also: REGISTER,
+    does: "You can answer for your child: one line, ask me first or no. You can also register a \u201cno\u201d, so that AI services that follow PRE-GEN can ask before they generate your child." },
+  { id: "brand", pick: "My company or brand", noun: "copy", about: "your brand", qs: THING, does: LINE },
+  { id: "character", pick: "A character or mascot", noun: "copy", about: "your character", qs: THING, does: LINE },
+  { id: "work", pick: "Art, music, film or design", noun: "copy", about: "your work", qs: THING, does: LINE },
+  { id: "product", pick: "A product or 3D design", noun: "copy", about: "your product", qs: THING, does: LINE },
+  { id: "ai", pick: "My AI product or app", noun: "copy", about: "your AI product", qs: THING, does: LINE },
   { id: "team", pick: "My team, band or agency", noun: "fake", about: "your team", qs: TEAM,
-    does: "Each person\u2019s answer stays theirs. With their consent, your organization can prepare a dated, signed \u201cno\u201d or terms for them.",
-    primary: ["See how it works", ORGS] },
+    does: "One line answers for your name and images. Each person\u2019s face and voice stay theirs to answer for." },
   { id: "provider", pick: "I run an AI service", hint: "I want to ask before generating", ask: true,
     does: "Your service asks a registry before it generates a real person, character or brand, and gets a signed answer.",
     primary: ["Connect your AI", CONNECT] },
@@ -109,9 +106,9 @@ export function steps(cat, points) {
   return ["Keep your dated originals. They help show what you made, and when.",
     ...(points[1] === 2 ? ["Post smaller previews instead of full-quality files."] : [])];
 }
-// The line under the button: where a ToG works, and what it cannot undo.
+// The small line under the buttons: what it takes, and what it cannot undo.
 export function limits(cat, points) {
-  return "You choose the registry on the next page. It works only where AI services ask."
+  return "The line is free and needs no account. " + (cat.also ? "Registration needs one. Neither can" : "It cannot") + " stop someone who ignores it."
     + (points[PAST] === 2 ? ` It does not remove ${cat.noun === "copy" ? "copies" : "fakes"} already made.` : "");
 }
 // What Share passes on: the score and the quiz address, none of the answers. A parent's result about a child is never offered.
@@ -195,9 +192,9 @@ function start(stage) {
   }
   function result() {
     document.onkeydown = null;
-    const [primaryLabel, primaryHref] = cat.primary || ["Create your ToG", CREATE];
+    const [primaryLabel, primaryHref] = cat.primary || ["Get your line", CREATE];
     const doors = el("div", { class: "tg-actions qz-doors" }, el("a", { class: "btn primary", href: primaryHref }, primaryLabel));
-    if (cat.primary && !cat.ask) doors.append(el("a", { class: "btn", href: CREATE }, "Create your ToG"));
+    if (cat.also) doors.append(el("a", { class: "btn", href: cat.also[1] }, cat.also[0]));
     const head = [backLink(() => (cat.ask ? who() : question(cat.qs.length - 1)))];
     const free = []; const shareRow = [];
     if (cat.ask) head.push(el("p", { class: "label" }, "For AI services"), el("h2", { class: "qz-q", tabindex: "-1" }, "Ask before you generate"));
@@ -228,7 +225,7 @@ function start(stage) {
     }
     const note = cat.ask ? "No account needed. About a day of developer work." : limits(cat, points);
     const nextStep = el("div", { class: "qz-row" },
-      ...(cat.ask ? [] : [el("h3", {}, cat.primary ? "For your organization" : "Put your answer on record")]),
+      ...(cat.ask ? [] : [el("h3", {}, "Give your answer in one line")]),
       el("p", {}, cat.does), doors, el("p", { class: "meta" }, note),
       ...(cat.ask ? [el("p", { class: "meta" }, el("a", { href: REGISTRIES }, "See the registries"))] : []));
     show(...head, ...free, nextStep, ...shareRow, el("p", { class: "meta" }, "Your answers were not sent or saved."));

@@ -33,7 +33,7 @@ test("the sitemap does not list the retired PG code page", () => {
 // The protocol's name (founder, 2026-11-12): the protocol is PRE-GEN Protocol again; ToG names the licence, the codes
 // and the statement, never the protocol. Every footer carries the site's line, and no page, front page, llms.txt or
 // tog.js calls the protocol ToG Protocol or keeps the sentence about its earlier names.
-const FOOT = "Pre-Generative Authorization Protocol. AI asks before it generates a real person.";
+const FOOT = "ToG-L is the owner's answer. PRE-GEN is the check before AI acts.";
 const NOT_THE_NAME = /ToG Protocol|Terms of Generation Protocol|Earlier versions of this protocol/;
 test("the name: PRE-GEN Protocol; ToG never names the protocol", () => {
   const served = pages.filter((f) => f.endsWith(".html") && !HISTORICAL[f]);
@@ -54,13 +54,13 @@ test("the name: PRE-GEN Protocol; ToG never names the protocol", () => {
 // /tog/document (a person's own statement, read from the address) stays out of both.
 test("the ToG pages are findable: title, canonical, card, sitemap", () => {
   const sitemap = readFileSync(ROOT + "sitemap.xml", "utf8");
-  for (const [file, url] of [["tog.html", "/tog"], ["tog/create.html", "/tog/create"], ["tog/1.0/index.html", "/tog/1.0"], ["tog/1.0/deed.html", "/tog/1.0/deed"], ["protect.html", "/protect"]]) {
+  for (const [file, url] of [["tog.html", "/tog"], ["tog/create.html", "/tog/create"], ["tog/1.0/index.html", "/tog/1.0"], ["tog/1.0/deed.html", "/tog/1.0/deed"], ["register.html", "/register"], ["record.html", "/record"]]) {
     const t = readFileSync(ROOT + file, "utf8");
-    assert.match(t, /<title>[^<]*(ToG|likeness|file)[^<]*<\/title>/i, file);
+    assert.match(t, /<title>[^<]*(ToG|PRE-GEN)[^<]*<\/title>/i, file);
     assert.ok(t.includes(`<link rel="canonical" href="https://www.pregen.org${url}">`), file);
     assert.ok(t.includes(`<meta property="og:url" content="https://www.pregen.org${url}">`), file);
     assert.ok(sitemap.includes(`<loc>https://www.pregen.org${url}</loc>`), file);
   }
-  assert.match(readFileSync(ROOT + "tog.html", "utf8"), /<script type="application\/ld\+json">\{.*"ToG-L-1\.0"/);
+  assert.match(readFileSync(ROOT + "tog.html", "utf8"), /<script type="application\/ld\+json">\{.*"ToG-L-2\.0"/);
   assert.doesNotMatch(sitemap, /tog\/document/);
 });

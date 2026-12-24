@@ -18,10 +18,22 @@
       ]
     },
     {
+      "identifier": "urn:air:pregen.org:guide:tog-line",
+      "displayName": "Get a ToG-L 2.0 line with an AI agent",
+      "type": "text/markdown",
+      "url": "https://www.pregen.org/tog/agent.md",
+      "representativeQueries": [
+        "say what people and AI may do with my work",
+        "put a line on my page that says ask me first",
+        "tell AI not to use my face or voice",
+        "what does a ToG-L line on a page mean"
+      ]
+    },
+    {
       "identifier": "urn:air:pregen.org:guide:register-tog",
       "displayName": "Get a ToG code with an AI agent",
       "type": "text/markdown",
-      "url": "https://www.pregen.org/tog/agent.md",
+      "url": "https://www.pregen.org/register/agent.md",
       "representativeQueries": [
         "register a ToG code for me",
         "stop AI from generating my face and voice",
@@ -47,6 +59,17 @@
       "representativeQueries": [
         "how to create a registry for ToG codes",
         "publish a signed registry listing"
+      ]
+    },
+    {
+      "identifier": "urn:air:pregen.org:licence:tog-l-2-0",
+      "displayName": "Terms of Generation Licence 2.0 (ToG-L)",
+      "type": "text/plain",
+      "url": "https://www.pregen.org/tog/2.0/ToG-L-2.0.txt",
+      "representativeQueries": [
+        "ToG-L 2.0 text",
+        "licence that says yes, ask or no to AI and people",
+        "what is a ToG Record"
       ]
     },
     {

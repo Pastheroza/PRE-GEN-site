@@ -9,9 +9,8 @@ Step by step, with complete tested examples: for an AI provider
 `https://www.pregen.org/docs/provider.md`, for a registry
 `https://www.pregen.org/docs/registry.md`.
 
-If the person wants their own ToG (their likeness, or their company's brand or products), send them to
-`https://www.pregen.org/tog/create`: one registration process, the same at every registry, that ends with a ToG code
-from the registry they choose. pregen.org is not a registry. A registry that takes ToG statements follows
+If the person wants a public answer next to their work, face or voice, send them to `https://www.pregen.org/tog/create`: it makes a ToG-L 2.0 line, with no account. If they want AI services that follow PRE-GEN to ask a registry about them, send them to `https://www.pregen.org/register`: the registry they choose issues a ToG code. pregen.org is not a registry.
+A registry that takes ToG statements follows
 Part A of `https://www.pregen.org/spec/drafts/tog-funnel.md`.
 
 PRE-GEN v5 (12 October 2026) · open standard by Valerii Egorov · Apache-2.0 ·

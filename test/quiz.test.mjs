@@ -66,15 +66,17 @@ test("no style attribute is written (CSP style-src 'self')", () => {
 });
 
 test("the doors out carry no answers and name no registry", () => {
-  const links = [...js.matchAll(/const (CREATE|REGISTRIES|ORGS|CONNECT) = "([^"]+)"/g)].map((m) => m[2]);
-  assert.deepEqual(links, ["/tog/create", "/registries", "/organizations", "/connect"]);
+  const links = [...js.matchAll(/const (CREATE|REGISTRIES|CONNECT) = "([^"]+)"/g)].map((m) => m[2]);
+  assert.deepEqual(links, ["/tog/create", "/registries", "/connect"]);
   assert.doesNotMatch(js, /href[^;]*(kind|picks|ticked|name)\b.*\+|\?[a-z]+=\$\{/);
   assert.doesNotMatch(js + html, /prampta|https?:\/\/(?!www\.pregen\.org|schema\.org|chatgpt\.com|claude\.ai|github\.com)/i);
 });
 
 test("the page does not promise what a ToG cannot", () => {
   const [person, brand] = [CATS[0], CATS[2]];
-  assert.equal(limits(person, answers(0)), "You choose the registry on the next page. It works only where AI services ask.");
+  assert.equal(limits(person, answers(0)), "The line is free and needs no account. Registration needs one. Neither can stop someone who ignores it.");
+  assert.equal(limits(brand, answers(0)), "The line is free and needs no account. It cannot stop someone who ignores it.");
+  assert.deepEqual(CATS.filter((c) => c.also).map((c) => c.id), ["face", "child"]);
   assert.match(limits(person, answers(0, 2)), /does not remove fakes already made\.$/);
   assert.match(limits(brand, answers(0, 2)), /does not remove copies already made\.$/);
   assert.equal(verdict(person, answers(0)), "A fake is less likely");

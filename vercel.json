@@ -48,6 +48,36 @@
       "source": "/tog/registry-standard",
       "destination": "/tog/files/ToG-RS-1.0.pdf",
       "permanent": false
+    },
+    {
+      "source": "/protect",
+      "destination": "/tog/create",
+      "permanent": true
+    },
+    {
+      "source": "/organizations",
+      "destination": "/tog/create",
+      "permanent": true
+    },
+    {
+      "source": "/docs/two-layers",
+      "destination": "/docs#free-check",
+      "permanent": true
+    },
+    {
+      "source": "/check-file",
+      "destination": "/after-gen#check-file",
+      "permanent": true
+    },
+    {
+      "source": "/support",
+      "destination": "/contact#support",
+      "permanent": true
+    },
+    {
+      "source": "/map",
+      "destination": "/homepage",
+      "permanent": true
     }
   ],
   "headers": [
@@ -85,7 +115,7 @@
       ]
     },
     {
-      "source": "/check-file",
+      "source": "/after-gen",
       "headers": [
         {
           "key": "Content-Security-Policy",
@@ -147,6 +177,24 @@
         {
           "key": "Link",
           "value": "</.well-known/api-catalog>; rel=\"api-catalog\", </docs>; rel=\"service-doc\", </get-started.md>; rel=\"describedby\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\"; type=\"text/markdown\""
+        }
+      ]
+    },
+    {
+      "source": "/tog/1.1/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/tog/1.1",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
         }
       ]
     },
