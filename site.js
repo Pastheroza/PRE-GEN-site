@@ -225,14 +225,16 @@ document.querySelectorAll(".ask-copy").forEach(function (b) {
     box = document.createElement("div");
     box.className = "cookie"; box.setAttribute("role", "region"); box.setAttribute("aria-label", "Cookie choice");
     var p = document.createElement("p");
-    p.textContent = "pregen.org would like to use Microsoft Clarity analytics to see how pages are used. It sets cookies only if you accept. ";
-    var a = document.createElement("a"); a.href = "/legal#privacy"; a.textContent = "Privacy"; p.appendChild(a);
+    // The service is named in the Privacy section the link opens.
+    p.textContent = "May we use cookies from an analytics partner to see how visitors use this site, including clicks and scrolling? Nothing loads unless you accept. ";
+    var a = document.createElement("a"); a.href = "/legal#privacy"; a.textContent = "Details"; p.appendChild(a);
+    var row = document.createElement("div"); row.className = "cookie-row";
     var no = document.createElement("button"), yes = document.createElement("button");
     no.type = yes.type = "button"; no.className = yes.className = "btn";
     no.textContent = "Decline"; yes.textContent = "Accept";
     no.addEventListener("click", function () { answer(false); });
     yes.addEventListener("click", function () { answer(true); });
-    box.appendChild(p); box.appendChild(no); box.appendChild(yes);
+    row.appendChild(no); row.appendChild(yes); box.appendChild(p); box.appendChild(row);
     document.body.appendChild(box);
   }
   // legal.html: a button lets the person take the choice back.
