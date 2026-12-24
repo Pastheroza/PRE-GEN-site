@@ -279,8 +279,9 @@ h2:hover .anchor, .anchor:focus-visible { opacity: 1; }
 .pg-card-foot, .pg-card .dim { font-size: 14px; color: var(--muted); margin-top: 12px; }
 .pg-card p { margin: 0 0 6px; }
 .pg-prompt { font-family: var(--mono); }
-.dl { display: grid; gap: 16px; margin: 0 0 16px; }   /* /downloads: one card per file */
+.dl { display: grid; gap: 16px; margin: 24px 0 16px; }   /* /downloads: one card per file */
 .dl .pg-card { border-top-width: 1px; }
+.pg-card > h2 { margin-top: 0; padding-top: 0; border-top: 0; }
 .dl h3 { margin: 0 0 6px; font-size: 17px; }
 .dl .mono, p .mono { overflow-wrap: anywhere; }
 @media (max-width: 560px) { .pg-row { grid-template-columns: 1fr; gap: 2px; } }
@@ -426,6 +427,7 @@ button.btn.primary, .tg .btn.primary { min-height: 48px; padding: 0 26px; font-s
 .tg-notice { max-width: 40em; margin: 0 0 28px; padding: 14px 16px; border: 1px solid var(--soft); border-left: 3px solid var(--blue); }
 .tg-notice b { display: block; font-size: 17px; }
 .tg-notice p { margin: 4px 0 0; }
+.tg-registries { margin-bottom: 28px; }
 .tg-registries > .label { margin: 28px 0 0; }
 .tg-registries > .label + .tg-reg { margin-top: 8px; }
 .tg-reg dl { margin: 0; }

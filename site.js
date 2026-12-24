@@ -151,8 +151,9 @@ document.querySelectorAll(".ask-copy").forEach(function (b) {
         var t = p.title.toLowerCase(), x = p.text.toLowerCase(), score = 0;
         for (var i = 0; i < words.length; i++) {
           if (x.indexOf(words[i]) < 0 && t.indexOf(words[i]) < 0) return null;
-          score += (t.indexOf(words[i]) >= 0 ? 10 : 0) + x.split(words[i]).length - 1;
+          score += (t.indexOf(words[i]) >= 0 ? 10 : 0) + Math.min(9, x.split(words[i]).length - 1);   // a word in the title comes first
         }
+        if (p.url.indexOf("/tog/1.0") === 0) score -= 100;   // the earlier version comes last
         var at = x.indexOf(q) >= 0 ? x.indexOf(q) : x.indexOf(words[0]);
         var snip = (at > 60 ? "…" : "") + p.text.slice(Math.max(0, at - 60), at + 100) + "…";
         return { p: p, score: score, snip: snip };
