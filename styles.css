@@ -596,8 +596,6 @@ ul.h-why { list-style: none; display: grid; grid-template-columns: repeat(3, min
 
 /* Print: browsers drop the blue background, so print black on white. */
 /* ---------- ToG-L 2.0: the line ---------- */
-.home .lic-hero:not(:has(> :nth-child(2))) { grid-template-columns: minmax(0, 1fr); }
-.home .lic-hero-text { max-width: 900px; }
 .h-lines { margin: 0 0 20px; }
 .h-lines > div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 4px 24px; padding: 20px 0; border-bottom: 1px solid var(--soft); }
 .h-lines dt { font: 400 26px/1.2 var(--serif); color: var(--blue); }

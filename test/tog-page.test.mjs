@@ -77,7 +77,7 @@ test("every page has the same header and footer, the current page aside", () => 
 test("/tog is ToG-L 2.0, its permanent address is /tog/2.0, the homepage links it; no script of their own", () => {
   assert.equal(licence, read("tog/2.0/index.html"));
   assert.match(licence, /Before you release under a "yes"/);
-  assert.match(read("homepage.html"), /<a class="btn" href="\/tog">Read the licence<\/a>/);
+  assert.match(read("homepage.html"), /<p class="lic-card-t">ToG-L 2\.0<small>Terms of Generation Licence<\/small><\/p>\n<p class="lic-card-links"><a href="\/tog">Read online<\/a>/);
   for (const page of [licence, read("homepage.html")]) {
     assert.deepEqual(page.match(/<script(?! type="application\/ld\+json")[^>]*>/g), ['<script src="/theme.js">', '<script src="/site.js" defer>']);
     assert.doesNotMatch(page, /\sstyle=|<style/);
