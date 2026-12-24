@@ -160,5 +160,3 @@ A lower layer never opens what a higher layer closes, and never takes away what 
 | **Yes, within limits** | ToG-L 2.0: yes, within limits. My voice, in mods of this game only: *link to my terms* |
 
 END OF TERMS AND CONDITIONS
-
-Written by Valerii Egorov (pastheroza). Free for everyone to use.
