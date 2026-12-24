@@ -210,6 +210,7 @@ def page2() -> str:
             + "<h1>Terms of Generation Licence</h1>\n"
             '<p class="lede">Version 2.0. Four pages, the same text for everyone. Your own terms stand on a separate page, '
             "never in this text.</p>\n"
+            '<p>ToG stands for Terms of Generation: this licence, and the one line that gives your answer.</p>\n'
             '<p class="actions"><a class="btn primary" href="/tog/create">Create your ToG</a>'
             '<a class="btn" href="/tog/files/ToG-L-2.0.pdf">PDF</a><a class="btn" href="/tog/2.0/ToG-L-2.0.txt">Plain text</a>'
             '<a class="btn" href="/downloads#how-to-check">Check that your copy is exact</a></p>\n'
@@ -219,6 +220,13 @@ def page2() -> str:
             'record is needed <a href="#2.8">(2.8)</a>.</p></div>\n'
             '<p class="meta"><strong>Version.</strong> This text is fixed. A correction gets a new number, and work stays under '
             'the version it was made under <a href="#10.5">(10.5)</a>. Earlier version: <a href="/tog/1.0">ToG-L 1.0</a>.</p>\n'
+            '<h2>Contents</h2>\n<ol class="lic-toc">\n' + "\n".join(f'<li><a href="#section-{n}">{t}</a></li>' for n, t in
+                re.findall(r'<h2 id="section-(\d+)">\d+\. (.*?)</h2>', licence2())) + "\n</ol>\n"
+            '<h2>Apply it</h2>\n<ul class="lic-apply">\n'
+            '<li><a href="/tog/create">Create your ToG</a><span>Owners: a person or a company</span></li>\n'
+            '<li><a href="/connect">Connect your AI</a><span>AI services</span></li>\n'
+            '<li><a href="#3.6">Section 3.6</a><span>Services and platforms that checked the answer</span></li>\n'
+            '<li><a href="/record">ToG Record</a><span>Whoever releases a work under a "yes"</span></li>\n</ul>\n'
             '<article class="tl-text tl-doc" id="licence">\n' + licence2() + "\n</article>\n" + FOOT)
 
 
