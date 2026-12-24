@@ -210,7 +210,7 @@ def page2() -> str:
             + "<h1>Terms of Generation Licence</h1>\n"
             '<p class="lede">Version 2.0. Four pages, the same text for everyone. Your own terms stand on a separate page, '
             "never in this text.</p>\n"
-            '<p class="actions"><a class="btn primary" href="/tog/create">Get your line</a>'
+            '<p class="actions"><a class="btn primary" href="/tog/create">Create your ToG</a>'
             '<a class="btn" href="/tog/files/ToG-L-2.0.pdf">PDF</a><a class="btn" href="/tog/2.0/ToG-L-2.0.txt">Plain text</a>'
             '<a class="btn" href="/downloads#how-to-check">Check that your copy is exact</a></p>\n'
             '<div class="note tl-before"><p><strong>Before you release under a "yes".</strong> The licence asks for a ToG Record '

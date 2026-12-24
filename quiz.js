@@ -192,7 +192,7 @@ function start(stage) {
   }
   function result() {
     document.onkeydown = null;
-    const [primaryLabel, primaryHref] = cat.primary || ["Get your line", CREATE];
+    const [primaryLabel, primaryHref] = cat.primary || ["Create your ToG", CREATE];
     const doors = el("div", { class: "tg-actions qz-doors" }, el("a", { class: "btn primary", href: primaryHref }, primaryLabel));
     if (cat.also) doors.append(el("a", { class: "btn", href: cat.also[1] }, cat.also[0]));
     const head = [backLink(() => (cat.ask ? who() : question(cat.qs.length - 1)))];

@@ -68,7 +68,7 @@ test("every page has the same header and footer, the current page aside", () => 
   walk("");
   const part = (p, tag) => (read(p).match(new RegExp(`<${tag} class="(top|foot)">[^]*?</${tag}>`)) || [""])[0].replaceAll(' aria-current="page"', "");
   const menu = [...part("404.html", "header").matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map((m) => m[2]);
-  assert.deepEqual(menu, ["Licence", "ToG Record", "PRE-GEN", "AFTER-GEN", "Get your line"]);
+  assert.deepEqual(menu, ["Licence", "ToG Record", "PRE-GEN", "AFTER-GEN", "Create your ToG"]);
   assert.ok(pages.length >= 30, String(pages.length));
   for (const p of pages) for (const tag of ["header", "footer"]) assert.equal(part(p, tag), part("404.html", tag), `${p}: ${tag}`);
 });

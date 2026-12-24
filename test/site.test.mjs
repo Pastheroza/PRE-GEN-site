@@ -50,8 +50,14 @@ test("the sitemap lists real pages, each under its own address", () => {
 
 test("no page keeps what ToG-L 2.0 replaced", () => {
   for (const f of [...pages, "tog.js", "quiz.js", "site.js", "llms.txt", "get-started.md", "register/agent.md", "tog/agent.md"]) {
-    assert.doesNotMatch(read(f), /Create your ToG|A No always wins, whatever|"\/(protect|organizations|docs\/two-layers|support|map|check-file)"/, f);
+    assert.doesNotMatch(read(f), /Get your line|A No always wins, whatever|"\/(protect|organizations|docs\/two-layers|support|map|check-file)"/, f);
   }
   const human = ["homepage.html", "tog/create.html", "record.html", "after-gen.html", "faq.html"];
   for (const f of human) assert.doesNotMatch(read(f).match(/<main[^]*<\/main>/)[0], /certified|guarantee|prevents? deepfakes?|approved registr/i, f);
+});
+
+test("the home page keeps its blocks and their order", () => {
+  const h = read("homepage.html").match(/<main[^]*<\/main>/)[0];
+  assert.deepEqual([...h.matchAll(/<h[12][^>]*>([^<]+)</g)].map((m) => m[1]), ["Terms of Generation", "What it is for", "Our mission",
+    "Four parts", "Where to start", "ToG-Licence Family", "Check a ToG code"]);
 });
