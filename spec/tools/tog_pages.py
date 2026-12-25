@@ -208,7 +208,7 @@ def page2() -> str:
                      '"version": "2.0", "url": "https://www.pregen.org/tog/2.0", "inLanguage": "en", "author": {"@type": "Person", '
                      '"name": "Valerii Egorov"}}</script>\n</head>')
             + "<h1>Terms of Generation Licence</h1>\n"
-            '<p class="lede">Version 2.0. Four pages, the same text for everyone. Your own terms stand on a separate page, '
+            '<p class="lede">Version 2.0. Four pages of terms, the same text for everyone. Your own terms stand on a separate page, '
             "never in this text.</p>\n"
             '<p>ToG stands for Terms of Generation: this licence, and the one line that gives your answer.</p>\n'
             '<p class="actions"><a class="btn primary" href="/tog/create">Create your ToG</a>'
@@ -218,8 +218,12 @@ def page2() -> str:
             'first <a href="#section-3">(section 3)</a>. No registry keeps ToG Records yet, so a public "yes" is not open for releases '
             'today. "No" and "ask" work now. When an owner says yes to someone who asked, the two can agree in writing that no '
             'record is needed <a href="#2.8">(2.8)</a>.</p></div>\n'
-            '<p class="meta"><strong>Version.</strong> This text is fixed. A correction gets a new number, and work stays under '
-            'the version it was made under <a href="#10.5">(10.5)</a>. Earlier version: <a href="/tog/1.0">ToG-L 1.0</a>.</p>\n'
+            '<p class="meta"><strong>Version.</strong> Corrected on 24 December 2026. Private use without AI is free <a href="#2.4">(2.4)</a>, '
+            'release is defined <a href="#3.3">(3.3)</a>, the line says whether selling is allowed, and whoever is only in a work, such as '
+            'a passer-by, need not be named <a href="#5.1">(5.1)</a>. Smaller corrections stand in sections 1, 3, 4, 5, 6, 8 and 9. '
+            '<a href="/tog/files/history/ToG-L-2.0-2026-12-23.txt">The text of 23 December</a> is kept, '
+            'and work made under it stays under it <a href="#10.5">(10.5)</a>. Any later change gets a new number. Earlier version: '
+            '<a href="/tog/1.0">ToG-L 1.0</a>.</p>\n'
             '<h2>Contents</h2>\n<ol class="lic-toc">\n' + "\n".join(f'<li><a href="#section-{n}">{t}</a></li>' for n, t in
                 re.findall(r'<h2 id="section-(\d+)">\d+\. (.*?)</h2>', licence2())) + "\n</ol>\n"
             '<h2>Apply it</h2>\n<ul class="lic-apply">\n'

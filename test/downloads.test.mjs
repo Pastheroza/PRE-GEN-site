@@ -29,6 +29,7 @@ test("each listed file is there, with its own size, SHA-256 and text fingerprint
   assert.equal(sha(read("tog/files/history/ToG-L-1.0-first-text.txt")), "567cc9e2070f1b1a57d6f1c2fed41bb9887489699e7dd49f16e8ab25ac73c3f2");
   assert.equal(sha(read("tog/files/history/ToG-L-1.0-second-text.txt")), "c608c6cb477918d040a432417ba2101f1731aee906ce15024933efcb907ba2ac");
   assert.equal(sha(read("tog/files/history/ToG-RS-1.0-first-text.txt")), "0f94221aa2bae9591f9e0e09889220a60b70cd3eaf13490423019bb3203f928a");
+  assert.equal(sha(read("tog/files/history/ToG-L-2.0-2026-12-23.txt")), "978cd793ccdd52fed848877bea7fffdf5e99d15ff9bdd69eed236ecc0bfd7611");
   assert.match(html, /<h2 id="how-to-check">/);
   assert.match(html, /Examples only\. Every name, code, registry and hash in them is fictional/);
 });

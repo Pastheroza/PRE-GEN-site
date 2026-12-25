@@ -14,7 +14,7 @@ test("the page holds eight lines, each naming the version, its answer and the pe
   for (const [a, t] of cells) {
     assert.match(t, new RegExp(`^ToG-L 2\\.0: ${a}\\. .*\\. pregen\\.org/tog/2\\.0$`));
     assert.equal(t.includes("{contact}"), a === "ask", t);
-    assert.equal(t.includes("Every action is closed."), a === "no", t);
+    assert.doesNotMatch(t, /Every action is closed/);   // private use stays free (2.4)
     assert.doesNotMatch(t, /<|&/);
   }
   assert.match(html, /value="yes" disabled/);   // "yes" opens with ToG Records

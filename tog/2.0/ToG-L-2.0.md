@@ -22,13 +22,13 @@ A lower layer never opens what a higher layer closes, and never takes away what 
 
 ## 1. Whose answer counts
 
-1.1 I answer only for what is mine: a thing I hold the rights to, a thing I made if nobody else holds the rights to it, or a system I run.
+1.1 I answer only for what is mine: a thing I hold the rights to, a thing I made if nobody else holds the rights to it, or a system I run. The law decides who holds the rights and what counts as made from what.
 
 1.2 A person's likeness is the face, voice, body, name or anything else the person is recognised by. Only that person answers for it, or someone the law lets answer for them.
 
 1.3 If several people own a thing together, each of them must say "yes", unless they have chosen one of them to answer for all.
 
-1.4 The answer that counts is my current one, given where I publish my things or in my own ToG Record. A "yes" from anyone else opens nothing.
+1.4 The answer that counts is my current one, given to you personally, where I publish my things, or in my own ToG Record. It stands after my death or a sale of my rights until the new owner changes it. An answer from anyone else does not count. If you rely on my answer, keep proof of it.
 
 ## 2. One answer for each action
 
@@ -38,7 +38,7 @@ A lower layer never opens what a higher layer closes, and never takes away what 
 
 2.3 "Yes" opens only what it names. A plain "yes" opens making something new, by hand or with AI. A "yes" to something new includes releasing it, showing it, and making the copies needed only for that work. Everything else must be named, including any selling, copying, training, and use of my own likeness.
 
-2.4 "No" takes effect at once, free of charge and without a record. A plain "no" closes every action.
+2.4 "No" takes effect at once, free of charge and without a record. A plain "no" closes every action except private use. Where the law asks for an objection, this licence is my objection to every action I have not answered "yes". Private use is what you do with things you lawfully have, for yourself and your family, without AI, money or release. It needs no answer from me. An object you lawfully bought is yours to repair or have repaired, to lend, to display, and to sell on with a picture of it.
 
 2.5 Training AI means teaching a model from my thing. Tuning a model only to make the new work I allowed is part of making that work with AI, if the tuned copy stays with the AI service, is used for nothing else, is given to nobody, and is deleted when the permission ends.
 
@@ -50,11 +50,11 @@ A lower layer never opens what a higher layer closes, and never takes away what 
 
 ## 3. The ToG Record
 
-3.1 Before you release something new made from mine, enter it in a ToG Record. The record holds a fingerprint of your work, what the work is made from, a copy of my answer and the day you saw it, everyone inside the work, and the date of entry.
+3.1 Before or as you release something new made from mine, enter it in a ToG Record. The record holds a fingerprint of your work, what the work is made from, a copy of my answer and the day you saw it, who else is inside it, as section 5 asks, and the date of entry. One record may cover many works made the same way from the same things, and the service or the platform may enter it for you.
 
-3.2 The registry that keeps the record may be anyone independent of you, provided that everyone can find the record by its number and nobody can change its past. A record by itself permits nothing.
+3.2 The registry that keeps the record may be anyone independent of you, provided that everyone can find the record by its number and nobody can change its past. A record by itself permits nothing. If a registry closes, what you were allowed stays allowed.
 
-3.3 Drafts, exact copies and uses that make nothing new need no record.
+3.3 Drafts, exact copies and uses that make nothing new need no record. To release is to open a work to anyone who wants to see it, or to give it for money. Showing it to a closed circle, such as a family, a class or a company, is not release.
 
 3.4 Releasing without a record breaks this licence (section 8).
 
@@ -66,15 +66,15 @@ A lower layer never opens what a higher layer closes, and never takes away what 
 
 4.1 Tell me what you are making, where it will appear, and whether there is money in it.
 
-4.2 I reply "yes", "no" or "try it first". After "try it first", show me the finished work, and release it only when I clearly say **"Release it"**. After a "yes", no "Release it" is needed. "Release it" goes into the record like a "yes".
+4.2 I reply "yes", "no" or "try it first". After "try it first", show the finished work only to me, and release it only when I clearly say **"Release it"**. After a "yes", no "Release it" is needed. "Release it" goes into the record like a "yes".
 
-4.3 My reply counts only if it is mine under section 1 and comes from the contact given with my answer. Silence opens nothing.
+4.3 My reply counts only if it is mine under section 1 and comes from the contact given with my answer or is otherwise clearly mine. Silence opens nothing.
 
 4.4 A new version or a new place is a new question.
 
-## 5. Everyone inside is named
+## 5. Who is inside
 
-5.1 Your record names every person inside your work, and every thing inside it that belongs to someone else. Each person chooses the name that is shown. Naming someone in the credits or in a record is not a use of their likeness.
+5.1 Your record names every person and every thing of someone else's that your work is made from. Someone or something may also be in your work without your having made it from them, such as a passer-by or a song in the room. You may name them. If you have not named them all, or are not sure, say so in the record; you need not search for them. A crowd or a choir may be named as one. This never replaces the "yes" of anyone your work is made from. Each person chooses the name that is shown. Naming someone in the credits or in a record is not a use of their likeness.
 
 5.2 If you name another record, you need not repeat what it already lists.
 
@@ -82,13 +82,13 @@ A lower layer never opens what a higher layer closes, and never takes away what 
 
 5.4 If nothing was agreed about money, no payment is owed, only credit by name.
 
-5.5 When you sell your work, its terms go with it, and the buyer must accept them in writing. What you already owe stays yours until it is paid.
+5.5 When you sell the rights to your work, its terms go with them, and the buyer of the rights must accept them in writing. What you already owe stays yours until it is paid.
 
 ## 6. The tree of permissions
 
 6.1 Permissions form a tree. The owner is the root, and everyone who builds with permission is a branch. Each owner from the root to you permits you directly, within the limits they set, and may hold you to them.
 
-6.2 My "yes" does not open other people's things or likeness inside my thing. You may pass on only what you were allowed to pass on.
+6.2 My "yes" does not open other people's things or likeness inside my thing, named or not. They answer for themselves. You may pass on only what you were allowed to pass on.
 
 6.3 If you build on a work with someone else inside, name its record in yours. A mod, for example, names the record of the game. If the work has no record, ask its owner before you release.
 
@@ -116,7 +116,7 @@ A lower layer never opens what a higher layer closes, and never takes away what 
 
 8.2 If you forgot the record, the credit or a payment, put it right within 30 days of learning of it, and the permission returns. You need not ask me. This applies while my "yes" or "Release it" still stands, and also when section 7 lets you keep or release the work.
 
-8.3 If someone's likeness was released without that person's "yes" or "Release it" for that use, take the likeness down at once, then ask that person.
+8.3 If your work was made from someone's likeness, not merely with that person in it, and shown to others without that person's "yes" or "Release it" for that use, take the likeness down at once, then ask that person.
 
 8.4 In any other case, or after the 30 days, ask me. I may allow the work afterwards on my terms, or tell you to take it down.
 
@@ -132,7 +132,7 @@ A lower layer never opens what a higher layer closes, and never takes away what 
 
 9.2 My answer does not replace a permit, or the consent of anyone else, where the law requires it.
 
-9.3 The law of each country applies to what is done there. If a work may not be released in one country, do not release it there. Elsewhere my answer still stands. For a person's likeness, the protection given by the law of that person's country always counts too.
+9.3 The law of each country applies to what is done there. If a work may not be released in one country, do not release it there. Elsewhere my answer still stands.
 
 9.4 I give my thing as it is, and promise only that the answer is mine.
 
@@ -154,9 +154,10 @@ A lower layer never opens what a higher layer closes, and never takes away what 
 
 | Answer | The line |
 |---|---|
-| **Yes** | ToG-L 2.0: yes. Make something new from this, by hand or with AI. Credit me, and record your work before release. |
+| **Yes** | ToG-L 2.0: yes. Make something new from this, by hand or with AI. Credit me, and record your work before release. Do not sell it without my separate "yes". |
+| **Yes, and sell** | ToG-L 2.0: yes, and sell. Make something new from this, by hand or with AI, and sell it. Credit me, and record your work before release. |
 | **Ask** | ToG-L 2.0: ask. Ask me first: *my contact* |
-| **No** | ToG-L 2.0: no. Do not copy or remake this. Every action is closed. |
+| **No** | ToG-L 2.0: no. Do not copy or remake this. |
 | **Yes, within limits** | ToG-L 2.0: yes, within limits. My voice, in mods of this game only: *link to my terms* |
 
 END OF TERMS AND CONDITIONS
@@ -164,5 +165,5 @@ END OF TERMS AND CONDITIONS
 ## How to use this licence
 
 1. Choose your line from the examples above and add the link pregen.org/tog/2.0. "Ask" needs your contact.
-2. Place the line where people find your thing. **Picture, video, music, text:** on its page or in the credits. **Game, app, program:** on its store page, in its credits, and in a LICENSE file with the code. **Physical product:** on the label or the packaging. **Face or voice:** in the profile where it is seen. **Everything of yours:** in the footer of your site.
+2. Place the line where people find your thing. **Picture, video, music, text:** on its page or in the credits. **Game, app, program:** on its store page, in its credits, and in a LICENSE file with the code. **Physical product:** on the label or the packaging. **Face or voice:** in the profile where it is seen. **Everything of yours:** in the footer of your site. **Many things at once, such as a gallery, an album or an archive:** one line for all of them.
 3. Set limits only on a separate page, "My terms", linked from the line. Do not change this text.
