@@ -37,6 +37,8 @@ Text only: no message format, required schema member or vector changes.
   answer stays in force, then its code answers `pending` until the file is back. Replaces "answers `pending` until
   it does again", which no implementation followed and which let an outage cancel a company's no.
   `pregen-registry subject domain-check [--gone]`, `Registry.domain_check()`.
+- **A company may prove its domain by DNS** (`extensions/lookup.md`): the TXT record its home registry gives, or its
+  `tog.json` as before. The daily re-check and the 30 days of grace are the same for both.
 - **The process moves to `/tog/create`; `/tog` is the Licence** (founder 2026-11-13). pregen.org/tog is where
   ToG-L 1.0 says the Steward publishes it, so it now shows the Licence (identifier, SHA-256, contents, how to apply
   it); the registration process of `drafts/tog-funnel.md` is at `pregen.org/tog/create`. `/tog/document`, the return

@@ -185,7 +185,7 @@ function result(done) {
   const where = co ? "the company's website" : "your website";
   const confirmCo = done.record
     ? copyBlock("/.well-known/tog.json", togJson(done.prefix, done.record, done.claim), `Place this file at https://<the company's domain>/.well-known/tog.json, then ask ${name} to check the domain.`)
-    : el("p", {}, `${name} gives you the file /.well-known/tog.json on your code's page. Place it at https://<the company's domain>/.well-known/tog.json, then ask ${name} to check the domain. That confirms the code.`);
+    : el("p", {}, `${name} shows you what to put on the company's own domain: a TXT record in its DNS, or the file /.well-known/tog.json. Add it exactly as given, then ask ${name} to check the domain. That confirms the code.`);
   const steps = {
     site: [copyBlock("HTML for a page of " + where, asHtml(st), ["Paste it into a page such as /tog. Keep the line ", line(), " on a line of its own."]),
       co ? confirmCo : el("p", {}, `Then give ${name} the page's address on your code's page. Once it finds the line `, line(), `, your code is active. On your own domain, ${name} can instead read the plain text at https://<your domain>/.well-known/pregen.`)],

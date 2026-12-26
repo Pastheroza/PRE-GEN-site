@@ -28,7 +28,7 @@ The first question is what the person needs ToG for, from exactly these four, an
 | Answer | Who answers next | Outcome |
 |---|---|---|
 | My likeness | a natural person, for themself (or, under 18, their parent or legal guardian: A.3) | a person's ToG code and their ToG statement |
-| My company's brand or products | a company, for the marks, products and characters it owns | a company's ToG code (same form, `TOG-CODE.md` §5), its `/.well-known/tog.json`, and its statement |
+| My company's brand or products | a company, for the marks, products and characters it owns | a company's ToG code (same form, `TOG-CODE.md` §5), the proof for its domain, and its statement |
 | My AI service | nobody: no question is asked and nothing is sent | no code; `/connect` (ask before generating, read codes, act on the signed answer) |
 | A registry | nobody | no code; `/create-registry` (get listed in the signed list) |
 
@@ -75,7 +75,7 @@ to an account, a code and the statement**, without asking the questions again:
 A new code is pending for 7 days: it permits and forbids nothing; the registry reminds the holder on day 3; on day 7
 an unconfirmed code is deleted and its number is never issued again (`extensions/lookup.md`). A person confirms it by
 the line `ToG: <code>`, alone on its line, at a public account or website they control, or by identity verification;
-a company by its domain's `/.well-known/tog.json` (A.7). Once confirmed the holder's Yes or No is global for every
+a company by its domain: a DNS TXT record its registry gives, or `/.well-known/tog.json` (A.7). Once confirmed the holder's Yes or No is global for every
 registry and AI service on PRE-GEN Protocol. One home registry per holder.
 
 ## A.7 The ToG statement
@@ -109,7 +109,8 @@ Record: https://www.pregen.org/lookup?code=TOG-PRAM-900000037K, home registry PR
   `record` and `claim` come from the registry (in its return, or on its own page); pregen.org never invents them.
 
 Publishing the statement where the person controls the page is the proof that moves the code from pending to active.
-A company's code is proved by its domain's `tog.json`.
+A company's code is proved by its domain: the DNS TXT record its home registry gives, or its `tog.json`. The registry
+says which it reads.
 
 ## A.8 The return: the registry sends the person back
 
@@ -218,10 +219,11 @@ On `localhost` only, the page reads `/test/tog-local/registries.json`, signed by
 ### A company
 
 A company answers the same questions without voice and goes to a registry like a person. It gets a code of the same
-form (`TOG-CODE.md` §5), pending until it proves its domain: the registry gives it the `/.well-known/tog.json` to
-place at `https://<domain>`, naming the registry's record for the code, read without redirects. Lookup says
-`holder: "company"`. A company's card cites ToG-L 1.0 like a person's (founder decision 2026-11-13). When the file later
-stops naming the record, the company gets a notice and 30 days of grace, then
+form (`TOG-CODE.md` §5), pending until it proves its domain: the registry gives it a TXT record for
+the domain's DNS, or the `/.well-known/tog.json` to place at `https://<domain>`, naming the registry's record for the
+code, read without redirects. Lookup says
+`holder: "company"`. A company's card cites ToG-L 1.0 like a person's (founder decision 2026-11-13). When the proof is
+later gone, the company gets a notice and 30 days of grace, then
 its code answers `pending` until the file is back; the home re-checks at most daily (`extensions/lookup.md`;
 `DOMAIN_GRACE` and `DOMAIN_RECHECK` in the reference registry, founder decision 2026-11-12).
 

@@ -43,7 +43,7 @@ The registry shows a code like `TOG-TEST-000001N`. It is **pending**: it permits
   `ToG: TOG-TEST-000001N`
 
   The registry's page has a button to check it.
-- **A company:** serve `https://<its domain>/.well-known/tog.json` in the form the registry gives on its return page (`record` and `claim` come from the registry; never invent them):
+- **A company:** put the proof the registry gives on the company's own domain, exactly as given. It is one of two: a TXT record in the domain's DNS, or the file `https://<its domain>/.well-known/tog.json` (`record` and `claim` come from the registry; never invent them):
 
   `{"tog": 1, "registered": [{"notary": "<prefix>", "record": "<record page>", "claim": "<claim>"}]}`
 
